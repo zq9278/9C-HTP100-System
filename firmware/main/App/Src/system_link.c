@@ -48,9 +48,12 @@ static uint8_t execute(uint16_t cmd, float value, uint16_t duration_s)
         if (s->state != APP_STATE_IDLE) return SW_BUSY;
         if (value <= 0 || value > APP_MAX_TARGET_PRESSURE_MMHG ||
             duration_s > APP_MAX_RUNTIME_MINUTES * 60U || duration_s % 60U) return SW_BAD_VALUE;
-        if (!AppController_Prepare(cmd == 0x9204 ? APP_MODE_PRESSURE : APP_MODE_AUTO, value)) return SW_REJECTED;
-        if (cmd == 0x9201) AppController_SetTemperature(42.5f);
-        if (AppController_StartAging()) return SW_OK;
+        if (cmd == 0x9201) {
+            return AppController_PrepareAndStartAging(value) ? SW_OK : SW_REJECTED;
+        } else {
+            if (!AppController_Prepare(APP_MODE_PRESSURE, value)) return SW_REJECTED;
+            if (AppController_StartAging()) return SW_OK;
+        }
         AppController_Stop(APP_STOP_USER); return SW_REJECTED;
     }
     if (cmd == 0x9202 || cmd == 0x9203) {
@@ -196,6 +199,8 @@ void SystemLink_Tick(void)
     Sw_Put16(p + 30, (uint16_t)(s->settings.pressure_mmhg * 10));
     Sw_Put16(p + 32, s->settings.runtime_minutes * 60U); p[34] = s->battery_level;
     Sw_Put16(p + 36, s->battery_mv);
+    p[35] = (AppController_AgingVisited() ? 1U : 0U) |
+            (AppController_DebugMode() ? 2U : 0U);
     Sw_Put16(p + 38, (uint16_t)(int16_t)(s->temperature_valid ? s->display_temperature_c * 100 : 0));
     send(SW_SNAPSHOT, ++snapshot_sequence, p, sizeof(p));
 }

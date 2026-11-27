@@ -8,6 +8,8 @@
 #define SW_MAX_PAYLOAD 48U
 #define SW_MAX_FRAME (SW_MAX_PAYLOAD + 9U)
 #define SW_SNAPSHOT_BYTES 40U
+/* Snapshot byte 35: bit 0 = aging page visited this host boot,
+ * bit 1 = debug mode. Either keeps the screen backlight awake. */
 #define SW_REQUEST_BYTES 16U
 #define SW_PERIOD_MS 200U
 #define SW_TIMEOUT_MS 2000U

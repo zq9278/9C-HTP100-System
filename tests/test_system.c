@@ -108,13 +108,48 @@ static void test_aging_cycle(void)
 }
 static void test_engineering_link(void)
 {
+    /* Charging aging uses the real host/screen protocol and survives unplug. */
     reset_fixture(); SystemLink_Init(); ScreenLink_Init();
+    for(unsigned i=0;i<5;i++) advance(200);
+    AppController_SetPower(true,false,90,4100); advance(200);
+    assert(!AppController_AgingVisited() && !(rendered[35]&1));
+    assert(!AppController_Prepare(APP_MODE_AUTO,250));
+    assert(ScreenLink_Request(0x9200,1,0)); exchange();
+    assert(AppController_AgingVisited() && (rendered[35]&1));
+    assert(!AppController_Prepare(APP_MODE_AUTO,250));
+    assert(ScreenLink_StartAgingCycle(250)); exchange();
+    assert(AppController_Status()->state==APP_STATE_RUNNING);
+    uint32_t charging_session=AppController_Status()->session_id;
+    AppController_SetPower(false,false,90,4100);
+    AppController_SetPower(true,false,90,4100);
+    assert(AppController_Status()->state==APP_STATE_RUNNING);
+    assert(AppController_Status()->session_id==charging_session);
+    for(unsigned i=0;i<650;i++) advance(100);
+    exchange(); assert(ScreenLink_AgingCycleResting());
+    for(unsigned i=0;i<100;i++) advance(100);
+    exchange(); assert(AppController_Status()->state==APP_STATE_RUNNING);
+    assert(ScreenLink_AgingCompletedCycles()==1);
+    assert(ScreenLink_Request(0x9200,0,0)); exchange();
+    assert(!ScreenLink_AgingCycleActive());
+    assert(AppController_Status()->state!=APP_STATE_RUNNING);
+    assert(AppController_AgingVisited() && (rendered[35]&1));
+    for(unsigned i=0;i<10;i++) advance(200);
+    assert(!AppController_Prepare(APP_MODE_AUTO,250));
+    assert(ScreenLink_Request(0x9200,1,0)); exchange();
+    assert(ScreenLink_StartAgingCycle(250)); exchange();
+    assert(AppController_Status()->state==APP_STATE_RUNNING);
+    AppController_RaiseFault(APP_FAULT_MOTOR_HOME); advance(200);
+    assert(AppController_Status()->state!=APP_STATE_RUNNING);
+    assert(!ScreenLink_AgingCycleActive());
+    screen_size=host_size=0;
+    reset_fixture(); SystemLink_Init(); ScreenLink_Init();
+    assert(!AppController_AgingVisited());
     for (unsigned i=0; i<5; i++) advance(200);
     assert(ScreenLink_Request(0x9201,250,0)); exchange();
     assert(rendered_result == SW_REJECTED);
     assert(ScreenLink_Request(0x9200,1,0)); exchange();
     assert(AppController_EngineeringMode() && (rendered[15] & 128));
-    assert(!AppController_DebugMode()); /* Screen service mode does not bypass charging. */
+    assert(!AppController_DebugMode()); /* Aging access does not enable general debug bypass. */
     unsigned erased = storage_erase_count;
     drop_result=1; drop_snapshot=1;
     assert(ScreenLink_Request(0x9202,0,0)); exchange();
@@ -465,6 +500,14 @@ static void test_physical_and_screen_start_stop(void)
 }
 int main(void)
 {
+    reset_fixture(); SystemLink_Init(); ScreenLink_Init();
+    for(unsigned i=0;i<5;i++) advance(200);
+    assert(ScreenLink_Request(0x9200,1,0)); exchange();
+    AppController_SetEyeState(APP_EYE_ABSENT);
+    assert(ScreenLink_Request(0x9201,250,0)); exchange();
+    assert(rendered_result==SW_REJECTED && AppController_Status()->state==APP_STATE_IDLE);
+    AppController_SetEyeState(APP_EYE_NEW);
+    screen_size=host_size=0;
     original_controller_suite();test_aging_cycle();test_physical_and_screen_start_stop();test_engineering_link();test_cooperative_zero();test_wire_and_motion();test_local_deadline_and_bounds();test_link();test_one_way_loss_and_reboots();test_prepare_during_return_and_zero();test_voltage_policy();test_calibration_protocol();test_battery_display_transients();
     assert(PressureMotion_Slew(20000,0,.02f,100000)==0);
     assert(PressureMotion_Slew(0,20000,.02f,100000)==2000);

@@ -53,6 +53,8 @@ typedef struct {
     bool power_state_logged;
     bool debug_mode;
     bool engineering_mode;
+    bool aging_visited;
+    bool aging_start_request;
     bool aging_running;
     bool battery_display_initialized;
     float battery_filtered_mv;
@@ -288,7 +290,7 @@ bool AppController_Prepare(AppMode mode, float pressure_mmhg)
 
     if (!g_app.screen_link_healthy || mode < APP_MODE_HEAT || mode > APP_MODE_AUTO ||
         (mode_uses_pressure(mode) && (!isfinite(pressure_mmhg) || pressure_mmhg <= 0.0f || pressure_mmhg > APP_MAX_TARGET_PRESSURE_MMHG)) ||
-        (g_app.status.charging && !g_app.debug_mode) ||
+        (g_app.status.charging && !g_app.debug_mode && !g_app.aging_start_request) ||
         g_app.status.fault != APP_FAULT_NONE || g_app.pending_power_off || g_app.status.battery_shutdown_pending || !eye_valid ||
         (!quick_request &&
          (g_app.status.state != APP_STATE_IDLE || !g_app.status.home_valid))) {
@@ -351,7 +353,7 @@ bool AppController_Start(void)
 {
     if (g_app.status.battery_shutdown_pending || !g_app.screen_link_healthy || !g_app.eye_link_healthy ||
         (g_app.status.state != APP_STATE_PREHEAT && g_app.status.state != APP_STATE_READY) ||
-        (g_app.status.charging && !g_app.debug_mode) ||
+        (g_app.status.charging && !g_app.debug_mode && !g_app.aging_start_request) ||
         (!g_app.status.home_valid && !g_app.quick_resume_active) ||
         (mode_uses_pressure(g_app.status.mode) && !g_app.status.pressure_zero_valid)) {
         LOGW("[App] Start rejected: state=%u charging=%u home=%u zero=%u",
@@ -395,6 +397,20 @@ bool AppController_StartAging(void)
     g_app.status.remaining_ms = UINT32_MAX;
     return true;
 }
+
+bool AppController_PrepareAndStartAging(float pressure_mmhg)
+{
+    if (!g_app.engineering_mode || !g_app.aging_visited) return false;
+    g_app.aging_start_request = true;
+    bool prepared = AppController_Prepare(APP_MODE_AUTO, pressure_mmhg);
+    if (prepared) AppController_SetTemperature(42.5f);
+    bool started = prepared && AppController_StartAging();
+    g_app.aging_start_request = false;
+    if (prepared && !started && treatment_is_open()) AppController_Stop(APP_STOP_USER);
+    return started;
+}
+
+bool AppController_AgingVisited(void) { return g_app.aging_visited; }
 
 void AppController_Stop(AppStopReason reason)
 {
@@ -601,7 +617,8 @@ void AppController_SetPower(bool charging, bool full, uint16_t soc, uint16_t mil
             g_app.pending_power_off = false;
             LOGW("[Power] Cancelled pending shutdown: external power present");
         }
-        if (treatment_is_open() && !g_app.debug_mode) {
+        if (treatment_is_open() && !g_app.debug_mode &&
+            !(g_app.aging_visited && g_app.aging_running && g_app.status.mode == APP_MODE_AUTO)) {
             AppController_Stop(APP_STOP_CHARGING);
         }
     } else if (millivolts != 0U && millivolts <= APP_LOW_BATTERY_SHUTDOWN_MV) {
@@ -775,6 +792,7 @@ bool AppController_StorageWrite(uint8_t address, uint16_t value)
 void AppController_SetEngineeringMode(bool enabled) {
     if(g_app.engineering_mode && !enabled && !PressureTuning_Leased()) PressureTuning_ResetDefaults();
     g_app.engineering_mode = enabled;
+    if (enabled) g_app.aging_visited = true;
 }
 bool AppController_EngineeringMode(void) { return g_app.engineering_mode; }
 

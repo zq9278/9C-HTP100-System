@@ -12,6 +12,8 @@ void AppController_PowerReadFailed(void);
 bool AppController_Prepare(AppMode mode, float pressure_mmhg);
 bool AppController_Start(void);
 bool AppController_StartAging(void);
+bool AppController_PrepareAndStartAging(float pressure_mmhg);
+bool AppController_AgingVisited(void);
 bool AppController_SavePreset(uint8_t preset, uint16_t pressure, uint16_t minutes);
 void AppController_Stop(AppStopReason reason);
 void AppController_RaiseFault(AppFault fault);

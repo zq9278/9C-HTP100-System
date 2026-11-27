@@ -24,11 +24,6 @@ static ButtonDebounce g_button_debounce;
 static volatile bool g_power_loss_event;
 static bool g_ads_ready;
 static uint32_t g_ads_last_retry_ms;
-/* GPIO initialization enables LCD_PW. Delay only a subsequent off-to-on. */
-static bool g_screen_power_enabled = true;
-static bool g_screen_power_on_pending;
-static uint32_t g_screen_power_on_started_ms;
-
 static uint32_t board_now_ms(void)
 {
     return HAL_GetTick();
@@ -81,36 +76,10 @@ static AppAsyncResult board_pressure_zero_poll(bool begin, AppFault *fault)
 static bool board_power_read(bool *charging, bool *full, uint16_t *soc,
                              uint16_t *millivolts)
 {
-    if (!ChargerDriver_Read(charging, full, soc, millivolts)) {
-        /* Unknown power state must not complete a pending power-on. */
-        g_screen_power_on_pending = false;
-        return false;
-    }
-    /* Keep polling normally while the supply settles after USB removal.
-     * Every completion is backed by a fresh charger read; reinsertion cancels
-     * the pending enable. Debug mode retains its always-on screen policy. */
-    if (AppController_DebugMode()) {
-        g_screen_power_on_pending = false;
-        g_screen_power_enabled = true;
-        ScreenUart_SetPower(true);
-    } else if (*charging) {
-        g_screen_power_on_pending = false;
-        g_screen_power_enabled = false;
-        ScreenUart_SetPower(false);
-    } else if (!g_screen_power_enabled) {
-        uint32_t now = HAL_GetTick();
-        if (!g_screen_power_on_pending) {
-            g_screen_power_on_started_ms = now;
-            g_screen_power_on_pending = true;
-        }
-        if (now - g_screen_power_on_started_ms >= APP_SCREEN_POWER_ON_DELAY_MS) {
-            ScreenUart_SetPower(true);
-            g_screen_power_enabled = true;
-            g_screen_power_on_pending = false;
-            LOGI("[Screen] Power enabled after USB removal delay");
-        }
-    }
-    return true;
+    /* Keep the screen controller powered. Charging blanking is backlight-only
+     * and follows the authoritative charging/aging flags in system snapshots. */
+    ScreenUart_SetPower(true);
+    return ChargerDriver_Read(charging, full, soc, millivolts);
 }
 
 static void board_power_latch_off(void)
@@ -176,8 +145,7 @@ bool Board_Init(void)
     if (!ChargerDriver_Init()) {
         return false;
     }
-    /* Apply the USB/charging screen policy before starting the screen UART so
-     * a USB cold start does not visibly flash the display for one poll cycle. */
+    /* Establish power status while retaining screen-controller power. */
     if (!board_power_read(&charging, &full, &soc, &millivolts)) {
         ScreenUart_SetPower(true);
     }

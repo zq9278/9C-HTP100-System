@@ -59,6 +59,7 @@ static uint8_t battery_percent_valid = 0;
 static uint8_t system_sample_flags;
 static bool system_treatment_running;
 static bool backlight_treatment_open;
+static bool backlight_charging_blank, backlight_keep_awake;
 static bool backlight_asleep, backlight_initialized, backlight_swallow_touch;
 static uint32_t backlight_activity_ms;
 extern TIM_HandleTypeDef htim1;
@@ -66,6 +67,7 @@ extern TIM_HandleTypeDef htim1;
 /* First touch wakes only; suppress the complete gesture to avoid blind clicks. */
 bool screen_backlight_touch(bool pressed)
 {
+  if (backlight_charging_blank) return true;
   if (pressed) {
     backlight_activity_ms = HAL_GetTick();
     if (backlight_asleep) {
@@ -82,7 +84,12 @@ bool screen_backlight_touch(bool pressed)
 void screen_backlight_tick(void)
 {
   uint32_t now = HAL_GetTick();
-  if (!backlight_initialized || backlight_treatment_open) {
+  if (backlight_charging_blank) {
+    backlight_asleep = true;
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 0);
+    return;
+  }
+  if (!backlight_initialized || backlight_treatment_open || backlight_keep_awake) {
     backlight_initialized = true;
     backlight_activity_ms = now;
     if (backlight_asleep) {
@@ -907,6 +914,15 @@ void screen_apply_system_state(const uint8_t *p, bool pending, uint8_t result)
   static uint8_t last_mode;
   const uint8_t state = p[12], mode = p[13];
   system_sample_flags = p[15];
+  bool was_charging_blank = backlight_charging_blank;
+  backlight_keep_awake = (p[35] & 3U) != 0U;
+  backlight_charging_blank = (p[15] & 8U) && !backlight_keep_awake;
+  if (was_charging_blank && !backlight_charging_blank) {
+    backlight_asleep = false;
+    backlight_activity_ms = HAL_GetTick();
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 60);
+  }
+  screen_backlight_tick();
   system_treatment_running = state == APP_STATE_RUNNING;
   EYE_status = (p[14] == APP_EYE_NEW || p[14] == APP_EYE_IN_USE || p[14] == APP_EYE_SERVICE);
   eye_state_received = 1U;
