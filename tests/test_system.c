@@ -57,6 +57,55 @@ static void exchange(void)
     ScreenLink_Tick();
 }
 static void advance(uint32_t ms) { fake_now += ms; AppController_Tick(); exchange(); }
+static void test_aging_cycle(void)
+{
+    reset_fixture(); SystemLink_Init(); ScreenLink_Init();
+    for(unsigned i=0;i<5;i++)advance(200);
+    assert(ScreenLink_Request(0x9200,1,0));exchange();
+    assert(ScreenLink_StartAgingCycle(250));exchange();
+    assert(ScreenLink_AgingCycleActive());
+    unsigned starts=pressure_start_count;
+    assert(ScreenLink_AgingCompletedCycles()==0);
+    for(unsigned i=0;i<649;i++)advance(100);
+    assert(AppController_Status()->state==APP_STATE_RUNNING);
+    advance(100);exchange();
+    assert(AppController_Status()->state!=APP_STATE_RUNNING);
+    assert(ScreenLink_AgingCycleResting());
+    for(unsigned i=0;i<99;i++)advance(100);
+    assert(pressure_start_count==starts);
+    assert(ScreenLink_AgingCompletedCycles()==1);
+    advance(100);exchange();
+    assert(pressure_start_count==starts+1 && AppController_Status()->state==APP_STATE_RUNNING);
+    for(unsigned i=0;i<650;i++)advance(100);
+    exchange();assert(ScreenLink_AgingCycleResting());
+    advance(200);assert(ScreenLink_AgingCompletedCycles()==2);
+    /* Manual stop while resting must cancel future automatic starts. */
+    assert(ScreenLink_Request(0x1038,0,0));exchange();
+    assert(!ScreenLink_AgingCycleActive());
+    for(unsigned i=0;i<120;i++)advance(100);
+    assert(pressure_start_count==starts+1);
+    assert(ScreenLink_AgingCompletedCycles()==2);
+    assert(ScreenLink_StartAgingCycle(250));exchange();
+    assert(ScreenLink_AgingCompletedCycles()==0);
+    AppController_Stop(APP_STOP_USER);advance(200); /* Physical stop. */
+    assert(!ScreenLink_AgingCycleActive());
+    assert(ScreenLink_AgingCompletedCycles()==0);
+    for(unsigned i=0;i<120;i++)advance(100);
+    assert(pressure_start_count==starts+2);
+    assert(ScreenLink_StartAgingCycle(250));exchange();
+    AppController_RaiseFault(APP_FAULT_PRESSURE_COMM);advance(200);
+    assert(!ScreenLink_AgingCycleActive());
+    reset_fixture();SystemLink_Init();ScreenLink_Init();
+    for(unsigned i=0;i<5;i++)advance(200);
+    assert(ScreenLink_Request(0x9200,1,0));exchange();
+    drop_result=1;
+    assert(ScreenLink_StartAgingCycle(250));exchange();
+    advance(300);exchange();assert(pressure_start_count==1);
+    assert(ScreenLink_AgingCycleActive());
+    fake_now+=SW_TIMEOUT_MS+1;ScreenLink_Tick();
+    assert(!ScreenLink_AgingCycleActive());
+    screen_size=host_size=0;
+}
 static void test_engineering_link(void)
 {
     reset_fixture(); SystemLink_Init(); ScreenLink_Init();
@@ -416,7 +465,7 @@ static void test_physical_and_screen_start_stop(void)
 }
 int main(void)
 {
-    original_controller_suite();test_physical_and_screen_start_stop();test_engineering_link();test_cooperative_zero();test_wire_and_motion();test_local_deadline_and_bounds();test_link();test_one_way_loss_and_reboots();test_prepare_during_return_and_zero();test_voltage_policy();test_calibration_protocol();test_battery_display_transients();
+    original_controller_suite();test_aging_cycle();test_physical_and_screen_start_stop();test_engineering_link();test_cooperative_zero();test_wire_and_motion();test_local_deadline_and_bounds();test_link();test_one_way_loss_and_reboots();test_prepare_during_return_and_zero();test_voltage_policy();test_calibration_protocol();test_battery_display_transients();
     assert(PressureMotion_Slew(20000,0,.02f,100000)==0);
     assert(PressureMotion_Slew(0,20000,.02f,100000)==2000);
     puts("PASS: controller, protocol recovery, real host/client link, duplicate requests, timer rollover, motion continuity");

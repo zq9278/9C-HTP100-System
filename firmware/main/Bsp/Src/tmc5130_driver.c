@@ -46,6 +46,11 @@ HAL_StatusTypeDef Tmc5130Driver_Write(uint8_t address, uint32_t value)
     HAL_GPIO_WritePin(TMC_CSN_GPIO_Port, TMC_CSN_Pin, GPIO_PIN_RESET);
     status = HAL_SPI_Transmit(&hspi1, frame, sizeof(frame), TMC_SPI_TIMEOUT_MS);
     HAL_GPIO_WritePin(TMC_CSN_GPIO_Port, TMC_CSN_Pin, GPIO_PIN_SET);
+    if (status != HAL_OK) {
+        LOGE("[TMC SPI] write reg=0x%02X value=0x%08lX status=%u state=%u error=0x%08lX",
+             (unsigned)address, (unsigned long)value, (unsigned)status,
+             (unsigned)hspi1.State, (unsigned long)hspi1.ErrorCode);
+    }
     if (status == HAL_OK) {
         if (address == 0x20U) {
             g_last_ramp_mode = value;
@@ -73,14 +78,25 @@ HAL_StatusTypeDef Tmc5130Driver_Read(uint8_t address, uint32_t *value)
                                      TMC_SPI_TIMEOUT_MS);
     HAL_GPIO_WritePin(TMC_CSN_GPIO_Port, TMC_CSN_Pin, GPIO_PIN_SET);
     if (status != HAL_OK) {
+        LOGE("[TMC SPI] read request reg=0x%02X status=%u state=%u error=0x%08lX",
+             (unsigned)address, (unsigned)status, (unsigned)hspi1.State,
+             (unsigned long)hspi1.ErrorCode);
         return status;
     }
 
-    /* TMC5130 read data is returned by the following SPI transaction. */
+    /* Fetch the pipeline response with a non-clearing register. Reading
+     * RAMP_STAT again here could clear a new limit edge between transfers
+     * without ever returning that event to the caller. */
+    command[0] = TMC_IOIN_ADDRESS;
     HAL_GPIO_WritePin(TMC_CSN_GPIO_Port, TMC_CSN_Pin, GPIO_PIN_RESET);
     status = HAL_SPI_TransmitReceive(&hspi1, command, response, sizeof(command),
                                      TMC_SPI_TIMEOUT_MS);
     HAL_GPIO_WritePin(TMC_CSN_GPIO_Port, TMC_CSN_Pin, GPIO_PIN_SET);
+    if (status != HAL_OK) {
+        LOGE("[TMC SPI] read response reg=0x%02X status=%u state=%u error=0x%08lX",
+             (unsigned)address, (unsigned)status, (unsigned)hspi1.State,
+             (unsigned long)hspi1.ErrorCode);
+    }
     if (status == HAL_OK) {
         *value = ((uint32_t)response[1] << 24U) |
                  ((uint32_t)response[2] << 16U) |

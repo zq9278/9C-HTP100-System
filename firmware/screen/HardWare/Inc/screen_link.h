@@ -14,6 +14,11 @@ void screen_calibration_result(uint8_t status,uint8_t op,uint8_t index,bool save
 bool ScreenLink_Pending(void);
 uint16_t ScreenLink_LastCommand(void);
 bool ScreenLink_CanPrepare(void);
+bool ScreenLink_StartAgingCycle(float pressure);
+bool ScreenLink_AgingCycleActive(void);
+bool ScreenLink_AgingCycleResting(void);
+uint32_t ScreenLink_AgingCycleSeconds(void);
+uint32_t ScreenLink_AgingCompletedCycles(void);
 /* Called only in the GUI/main loop, never from an interrupt. */
 void screen_apply_system_state(const uint8_t *snapshot, bool pending, uint8_t result);
 void screen_system_link_lost(void);

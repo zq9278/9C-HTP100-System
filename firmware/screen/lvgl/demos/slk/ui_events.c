@@ -515,7 +515,7 @@ void work_mode_0(lv_event_t *e) { work_mode = 0; }
 void Factorymodecall(lv_event_t *e) {
   BEE1(e);
   float pressure = atof(lv_textarea_get_text(ui_TextArea2));
-  (void)ScreenLink_Request(0x9201, pressure, 0);
+  (void)ScreenLink_StartAgingCycle(pressure);
 }
 void eyeclear(lv_event_t *e) {
   BEE1(e);

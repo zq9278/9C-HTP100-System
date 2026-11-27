@@ -16,12 +16,22 @@ int HAL_GPIO_ReadPin(int p,int n) { (void)p;(void)n;return GPIO_PIN_RESET; }
 int HAL_SPI_Transmit(SPI_HandleTypeDef *h,uint8_t *p,unsigned n,unsigned t) {
     (void)h;(void)t;if(n==2 && p[0]==0x44) bcs=(p[1]&1)!=0;return HAL_OK;
 }
-int HAL_SPI_Receive(SPI_HandleTypeDef *h,uint8_t *p,unsigned n,unsigned t) {
+static int sample_receive(SPI_HandleTypeDef *h,uint8_t *p,unsigned n,unsigned t) {
     (void)h;(void)t;
     if(fail_read)return HAL_ERROR;
     if(n==4) { uint8_t expected[]={0x3e,0x94,0x98,0};memcpy(p,expected,4); }
     else { int32_t value=bcs?1800000:sample;p[0]=(uint8_t)(value>>16);p[1]=(uint8_t)(value>>8);p[2]=(uint8_t)value; }
     return HAL_OK;
+}
+int HAL_SPI_Receive(SPI_HandleTypeDef *h,uint8_t *p,unsigned n,unsigned t) {
+    (void)h;(void)p;(void)n;(void)t;
+    assert(!"HAL_SPI_Receive clocks uninitialized RX bytes onto ADC DIN");
+    return HAL_ERROR;
+}
+int HAL_SPI_TransmitReceive(SPI_HandleTypeDef *h,uint8_t *tx,uint8_t *rx,unsigned n,unsigned t) {
+    assert(tx != rx);
+    for(unsigned i=0;i<n;i++) assert(tx[i]==0); /* No random commands on DIN. */
+    return sample_receive(h,rx,n,t);
 }
 void AppLog_Write(const char *level,const char *fmt,...) { (void)level;(void)fmt; }
 int main(void) {

@@ -29,6 +29,15 @@ static bool g_zero_valid;
 static bool g_zero_active, g_previous_zero_valid;
 static bool g_ready;
 
+static HAL_StatusTypeDef ads_receive(uint8_t *data, uint16_t size)
+{
+    /* In master/full-duplex mode HAL_SPI_Receive transmits the receive
+     * buffer. Never clock stack contents (or previous ADC data) onto DIN:
+     * Keep DIN low explicitly, independent of receive-buffer contents. */
+    uint8_t nop[4] = {0U};
+    return HAL_SPI_TransmitReceive(&hspi2, nop, data, size, ADS_SPI_TIMEOUT_MS);
+}
+
 static HAL_StatusTypeDef ads_command(uint8_t command)
 {
     HAL_StatusTypeDef status;
@@ -62,7 +71,7 @@ static bool ads_verify_registers(void)
     HAL_GPIO_WritePin(SPI2_CS_GPIO_Port, SPI2_CS_Pin, GPIO_PIN_RESET);
     status = HAL_SPI_Transmit(&hspi2, &command, 1U, ADS_SPI_TIMEOUT_MS);
     if (status == HAL_OK) {
-        status = HAL_SPI_Receive(&hspi2, actual, sizeof(actual), ADS_SPI_TIMEOUT_MS);
+        status = ads_receive(actual, sizeof(actual));
     }
     HAL_GPIO_WritePin(SPI2_CS_GPIO_Port, SPI2_CS_Pin, GPIO_PIN_SET);
     if (status != HAL_OK || memcmp(actual, expected, sizeof(expected)) != 0) {
@@ -166,6 +175,7 @@ bool Ads1220Driver_ReadRaw(int32_t *raw)
     }
     while (HAL_GPIO_ReadPin(ADS1220_DRDY_GPIO_Port, ADS1220_DRDY_Pin) != GPIO_PIN_RESET) {
         if (HAL_GetTick() - started >= ADS_DRDY_TIMEOUT_MS) {
+            LOGW("[ADS1220] DRDY timeout elapsed=%lums", (unsigned long)(HAL_GetTick() - started));
             return false;
         }
         vTaskDelay(pdMS_TO_TICKS(1U));
@@ -173,10 +183,12 @@ bool Ads1220Driver_ReadRaw(int32_t *raw)
     HAL_GPIO_WritePin(SPI2_CS_GPIO_Port, SPI2_CS_Pin, GPIO_PIN_RESET);
     status = HAL_SPI_Transmit(&hspi2, &command, 1U, ADS_SPI_TIMEOUT_MS);
     if (status == HAL_OK) {
-        status = HAL_SPI_Receive(&hspi2, bytes, sizeof(bytes), ADS_SPI_TIMEOUT_MS);
+        status = ads_receive(bytes, sizeof(bytes));
     }
     HAL_GPIO_WritePin(SPI2_CS_GPIO_Port, SPI2_CS_Pin, GPIO_PIN_SET);
     if (status != HAL_OK) {
+        LOGW("[ADS1220] Sample SPI failed status=%u error=0x%08lX",
+             (unsigned)status, (unsigned long)hspi2.ErrorCode);
         return false;
     }
 
@@ -203,6 +215,8 @@ Ads1220Result Ads1220Driver_CheckSensor(void)
     sample_ok = Ads1220Driver_ReadRaw(&diagnostic_raw);
     restore_ok = ads_write_register(1U, ADS_CONFIG_1) == HAL_OK;
     if (!sample_ok || !restore_ok) {
+        LOGW("[ADS1220] Diagnostic failed sample=%u restore=%u",
+             sample_ok ? 1U : 0U, restore_ok ? 1U : 0U);
         return ADS1220_RESULT_COMM;
     }
 

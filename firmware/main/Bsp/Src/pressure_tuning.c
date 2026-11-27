@@ -15,10 +15,10 @@ const volatile uint32_t g_pressure_jlink_tuning_enabled = PRESSURE_JLINK_TUNING_
 /* 各档依次为：前进速度上限、回退速度上限、Kp、减速区间比例。 */
 static const PressureTuningProfile g_defaults[PRESSURE_TUNING_PROFILE_COUNT] = {
     {20000.0f, 40000.0f, 100.0f, 0.9f},
-    {20000.0f, 60000.0f, 200.0f, 0.9f},
-    {40000.0f, 60000.0f, 100.0f, 0.9f},
-    {45000.0f, 65000.0f,  50.0f, 0.9f},
-    {45000.0f, 65000.0f,  50.0f, 0.9f}
+    {20000.0f, 40000.0f, 200.0f, 0.9f},
+    {40000.0f, 40000.0f, 100.0f, 0.9f},
+    {45000.0f, 40000.0f,  50.0f, 0.9f},
+    {45000.0f, 40000.0f,  50.0f, 0.9f}
 };
 
 static PressureTuningProfile g_profiles[PRESSURE_TUNING_PROFILE_COUNT];

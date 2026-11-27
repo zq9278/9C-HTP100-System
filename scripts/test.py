@@ -8,6 +8,7 @@ cc=[str(native),'cc'] if native.exists() else [os.environ.get('CC',shutil.which(
 out=ROOT/'.cache/tests';out.mkdir(parents=True,exist_ok=True)
 inc=['-Itests/stubs','-Ifirmware/main/App/Inc','-Ifirmware/main/Bsp/Inc','-Ifirmware/screen/HardWare/Inc','-Ishared/protocol']
 cases={
+ 'pressure_recovery':['tests/test_pressure_recovery.c'],
  'home_reference':['tests/test_home_reference.c'],
  'pressure_persistence':['tests/test_pressure_persistence.c','firmware/main/Bsp/Src/pressure_tuning.c','shared/protocol/system_wire.c'],
  'motor_driver':['tests/test_motor_driver.c','firmware/main/Bsp/Src/tmc5130_driver.c'],
@@ -21,7 +22,7 @@ cases={
 }
 for name,src in cases.items():
  exe=out/(name+('.exe' if os.name=='nt' else ''))
- extra_inc=['-Itests/ads_stubs'] if name in ('ads_zero','motor_driver') else []
+ extra_inc=['-Itests/ads_stubs'] if name in ('ads_zero','motor_driver','pressure_recovery') else []
  subprocess.run(cc+['-std=c11','-O0','-UNDEBUG','-g','-Wall','-Wextra']+extra_inc+inc+src+['-o',str(exe),'-lm'],check=True)
  subprocess.run([str(exe)],check=True)
  print('PASS:',name,flush=True)

@@ -34,7 +34,6 @@ typedef enum {
 #define TMC_RUNTIME_PROBE_PERIOD_MS     100U
 #define TMC_HOME_COMM_FAILURE_LIMIT     3U
 #define TMC_HOME_POLL_MS                10U
-#define TMC_HOME_CONFIRM_MS             50U
 
 #define HEAT_PID_DEFAULT_KP 30.0f
 #define HEAT_PID_DEFAULT_KI 5.0f
@@ -55,8 +54,6 @@ static uint32_t g_home_last_poll_ms;
 static uint32_t g_home_last_log_ms;
 static uint32_t g_home_spi_errors;
 static bool g_home_stop_requested;
-static bool g_home_confirming;
-static uint32_t g_home_confirm_started_ms;
 static bool g_home_low_confirming;
 #if APP_HOME_LOW_PRESSURE_SUCCESS
 static uint32_t g_home_low_started_ms;
@@ -98,6 +95,7 @@ static uint8_t g_pressure_recovery_attempts;
 static uint32_t g_pressure_recovery_next_ms;
 static uint8_t g_pressure_fault_attempts;
 static uint32_t g_pressure_fault_next_ms;
+static uint32_t g_pressure_pause_ms;
 
 static float g_heat_integral;
 static float g_heat_previous_error;
@@ -367,7 +365,6 @@ static AppAsyncResult home_begin_recovery(uint32_t now, const char *reason)
     g_home_recovering = true;
     g_home_recovery_next_ms = now + APP_TMC_RECOVERY_RETRY_MS;
     g_home_spi_errors = 0U;
-    g_home_confirming = false;
     g_home_stop_requested = false;
     LOGW("[Motor] Home recovery scheduled: %s attempt=%u/%u elapsed=%lums",
          reason, (unsigned)g_home_recovery_attempts,
@@ -413,7 +410,6 @@ bool TreatmentHw_HomeBegin(void)
     g_home_last_log_ms = g_home_started_ms;
     g_home_spi_errors = 0U;
     g_home_stop_requested = false;
-    g_home_confirming = false;
     g_home_low_confirming = false;
     g_home_low_sample_ms = 0U;
     g_home_recovering = false;
@@ -454,7 +450,6 @@ AppAsyncResult TreatmentHw_HomePoll(void)
     }
     g_home_last_poll_ms = now;
     if (Tmc5130Driver_Read(0x35U, &ramp_status) != HAL_OK) {
-        g_home_confirming = false;
         g_home_spi_errors++;
         if (now - g_home_last_log_ms >= 500U) {
             LOGW("[Motor] Home poll SPI failure elapsed=%lu ms count=%lu",
@@ -468,7 +463,6 @@ AppAsyncResult TreatmentHw_HomePoll(void)
         return APP_ASYNC_BUSY;
     }
     if (!Tmc5130Driver_Probe()) {
-        g_home_confirming = false;
         g_home_spi_errors++;
         if (g_home_spi_errors >= TMC_HOME_COMM_FAILURE_LIMIT) {
             LOGE("[Motor] TMC5130 disconnected during home");
@@ -528,51 +522,36 @@ AppAsyncResult TreatmentHw_HomePoll(void)
         g_home_low_sample_ms = sampled;
     }
 #endif
-    /* Capture both the current switch and latched transient events. Revoke
-     * motion immediately so switch bounce cannot restart the hardware ramp. */
-    if (!g_home_stop_requested && HomeReference_Triggered(ramp_status)) {
-        /* Stay in velocity mode until zero: HOLD preserves current velocity. */
-        if (Tmc5130Driver_Write(0x27U, 0U) != HAL_OK) {
-            return home_begin_recovery(now, "reference stop command failed");
-        }
-        g_home_stop_requested = true;
-        g_home_confirming = false;
-        return APP_ASYNC_BUSY;
-    }
     if (now - g_home_last_log_ms >= 500U) {
         LOGI("[Motor] Home polling elapsed=%lu ms RAMP_STAT=0x%08lX",
              (unsigned long)(now - g_home_started_ms),
              (unsigned long)ramp_status);
         g_home_last_log_ms = now;
     }
-    if (!g_home_stop_requested) {
-        return APP_ASYNC_BUSY;
+    /* Keep retracting until the right reference is observed. Stop the bridge
+     * immediately on that observation; no subsequent switch/zero dwell. */
+    if (!HomeReference_Triggered(ramp_status)) return APP_ASYNC_BUSY;
+    g_home_stop_requested = true;
+    Tmc5130Driver_Stop();
+    HAL_StatusTypeDef zero_status;
+    const char *zero_step = "write RAMPMODE(20)";
+    zero_status = Tmc5130Driver_Write(0x20U, 3U);
+    if (zero_status == HAL_OK) {
+        zero_step = "write XACTUAL(21)";
+        zero_status = Tmc5130Driver_Write(0x21U, 0U);
     }
-    /* The reference event is latched in g_home_stop_requested. A passing
-     * flag may leave the optical slot after triggering; only zero must persist. */
-    if (!HomeReference_Stopped(g_home_stop_requested, ramp_status)) {
-        g_home_confirming = false;
-        return APP_ASYNC_BUSY;
+    if (zero_status == HAL_OK) {
+        zero_step = "write XTARGET(2D)";
+        zero_status = Tmc5130Driver_Write(0x2DU, 0U);
     }
-    if (!g_home_confirming) {
-        g_home_confirm_started_ms = HAL_GetTick();
-        g_home_confirming = true;
-        return APP_ASYNC_BUSY;
-    }
-    if (HAL_GetTick() - g_home_confirm_started_ms < TMC_HOME_CONFIRM_MS) {
-        return APP_ASYNC_BUSY;
-    }
-    uint32_t actual_position;
-    uint32_t target_position;
-    if (Tmc5130Driver_Write(0x20U, 3U) != HAL_OK ||
-        Tmc5130Driver_Write(0x21U, 0U) != HAL_OK ||
-        Tmc5130Driver_Write(0x2DU, 0U) != HAL_OK ||
-        Tmc5130Driver_Read(0x21U, &actual_position) != HAL_OK ||
-        Tmc5130Driver_Read(0x2DU, &target_position) != HAL_OK ||
-        actual_position != 0U || target_position != 0U) {
+    /* The reference event establishes home. Do not re-read moving internal
+     * counters after zeroing or turn a one-count update into another home. */
+    if (zero_status != HAL_OK) {
+        LOGE("[Motor] Home zero failed step=%s status=%u elapsed=%lums",
+             zero_step, (unsigned)zero_status,
+             (unsigned long)(HAL_GetTick() - g_home_started_ms));
         Tmc5130Driver_Stop();
-        LOGE("[Motor] Home zero write/readback failed");
-        return home_begin_recovery(HAL_GetTick(), "zero readback failed");
+        return home_begin_recovery(HAL_GetTick(), "zero write failed");
     }
     Tmc5130Driver_Stop();
     g_home_active = false;
@@ -674,6 +653,19 @@ static AppFault pressure_step_once(float target_mmhg, float *measured_mmhg)
         (void)pressure_set_speed(0.0f);
         return APP_FAULT_PRESSURE_COMM;
     }
+    now = HAL_GetTick();
+    if (g_pressure_fault_attempts != 0U) {
+        /* The bridge was disabled during confirmation. Preserve stage and
+         * hold progress; that interval is not motor travel or treatment. */
+        uint32_t paused = now - g_pressure_pause_ms;
+        g_pressure_stage_ms += paused;
+        g_pressure_approach_started_ms += paused;
+        if (g_pressure_hold_timer_started) g_pressure_hold_started_ms += paused;
+        g_pressure_last_step_ms = now;
+        g_pressure_pause_ms = now;
+        elapsed_ms = 0U;
+    }
+    stage_elapsed_ms = now - g_pressure_stage_ms;
     dt_s = elapsed_ms == 0U ? PRESSURE_STEP_DEFAULT_DT_S :
            (float)elapsed_ms / 1000.0f;
     dt_s = clamp_float(dt_s, PRESSURE_STEP_MIN_DT_S,
@@ -812,6 +804,9 @@ static AppFault pressure_step_once(float target_mmhg, float *measured_mmhg)
         }
         if (stage_elapsed_ms >= retract_time_ms) {
             (void)pressure_set_speed(0.0f);
+            LOGE("[Pressure] Retract timeout active_elapsed=%lums pressure_x10=%ld raw=%ld",
+                 (unsigned long)stage_elapsed_ms,
+                 (long)g_ads_last_unfiltered_pressure_x10, (long)raw);
             return APP_FAULT_PRESSURE_SENSOR;
         }
         if (!pressure_set_speed(-profile->retract_speed))
@@ -842,7 +837,12 @@ AppFault TreatmentHw_PressureStep(float target_mmhg, float *measured_mmhg)
          * running during confirmation. Preserve the operation being retried. */
         Tmc5130Driver_Stop();
         g_pressure_command = 0.0f;
-        pressure_control_reset();
+        g_pressure_integral = 0.0f;
+        g_pressure_error = 0.0f;
+        /* Require consecutive valid low samples, but do not erase HOLD or
+         * RETRACT progress just because a sample must be retried. */
+        g_pressure_retract_low_samples = 0U;
+        if (g_pressure_fault_attempts == 0U) g_pressure_pause_ms = HAL_GetTick();
         g_ads_sample_valid = false;
         g_pressure_fault_attempts++;
         LOGW("[Pressure] Fault confirmation code=0x%04X attempt=%u/%u",
@@ -951,8 +951,12 @@ static AppFault pressure_recovery_poll(float target_mmhg, float *measured_mmhg)
     g_ads_last_unfiltered_pressure_x10 = (int32_t)(pressure * 10.0f);
     g_ads_last_pressure_x10 = (int32_t)(*measured_mmhg * 10.0f);
     g_ads_sample_valid = true;
-    g_pressure_stage = pressure >= target_mmhg * PRESSURE_P_SWITCH_RATIO ?
-                       PRESS_STAGE_HOLD : PRESS_STAGE_FAST;
+    /* A motor recovery must never turn an unfinished release into another
+     * compression stroke. */
+    if (g_pressure_stage != PRESS_STAGE_RETRACT) {
+        g_pressure_stage = pressure >= target_mmhg * PRESSURE_P_SWITCH_RATIO ?
+                           PRESS_STAGE_HOLD : PRESS_STAGE_FAST;
+    }
     g_pressure_stage_ms = now;
     g_pressure_approach_started_ms = now;
     g_pressure_last_step_ms = now;

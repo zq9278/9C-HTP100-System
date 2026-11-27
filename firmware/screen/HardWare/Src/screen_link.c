@@ -11,6 +11,22 @@ static bool seen, pending, dirty, stop_latched;
 static uint32_t stop_session;
 static uint8_t attempts, result, request_kind=SW_REQUEST, request_length=SW_REQUEST_BYTES;
 static uint8_t snapshot[SW_SNAPSHOT_BYTES], request[SW_MAX_PAYLOAD];
+enum { AGE_OFF, AGE_STARTING, AGE_RUNNING, AGE_STOPPING, AGE_REST };
+static uint8_t aging_phase;
+static bool aging_internal;
+static float aging_pressure;
+static uint32_t aging_since, aging_host, aging_session;
+static uint32_t aging_completed;
+static bool aging_rest_counted;
+uint32_t ScreenLink_AgingCompletedCycles(void) { return aging_completed; }
+bool ScreenLink_AgingCycleActive(void) { return aging_phase != AGE_OFF; }
+bool ScreenLink_AgingCycleResting(void) { return aging_phase == AGE_STOPPING || aging_phase == AGE_REST; }
+uint32_t ScreenLink_AgingCycleSeconds(void)
+{
+    uint32_t limit = aging_phase == AGE_RUNNING ? 65000U : aging_phase == AGE_REST ? 10000U : 0U;
+    uint32_t elapsed = HAL_GetTick() - aging_since;
+    return elapsed < limit ? (limit - elapsed + 999U) / 1000U : 0U;
+}
 volatile uint32_t g_screen_link_tx_errors, g_screen_link_request_timeouts;
 static bool send(uint8_t type, uint16_t sequence, const uint8_t *p, uint8_t size)
 {
@@ -49,6 +65,10 @@ bool ScreenLink_RequestCalibration(uint8_t op,uint8_t index,const float *values)
 }
 bool ScreenLink_Request(uint16_t cmd, float value, uint16_t duration_s)
 {
+    /* Manual STOP also cancels during rest. Unrelated settings such as
+     * mute must not disarm the timer and leave an endless aging session. */
+    if (!aging_internal && (cmd == 0x1030 || cmd == 0x1034 || cmd == 0x1038 ||
+                            (cmd == 0x9200 && value == 0.0f))) aging_phase = AGE_OFF;
     if (!ScreenLink_Healthy()) { result = SW_NO_LINK; dirty = true; return false; }
     if ((cmd == 0x1041 || cmd == 0x1005 || cmd == 0x1037) && !ScreenLink_CanPrepare()) return false;
     bool stop = cmd == 0x1030 || cmd == 0x1034 || cmd == 0x1038;
@@ -69,6 +89,65 @@ bool ScreenLink_Request(uint16_t cmd, float value, uint16_t duration_s)
     sent_at = HAL_GetTick(); dirty = true;
     (void)send(request_kind, request_sequence, request, request_length);
     return true;
+}
+static bool aging_request(uint16_t cmd)
+{
+    aging_internal = true;
+    bool accepted = ScreenLink_Request(cmd, aging_pressure, 0);
+    aging_internal = false;
+    return accepted;
+}
+bool ScreenLink_StartAgingCycle(float pressure)
+{
+    if (aging_phase != AGE_OFF || !ScreenLink_Healthy() || pending ||
+        snapshot[12] != APP_STATE_IDLE || !(snapshot[15] & 128U)) return false;
+    aging_pressure = pressure;
+    if (!aging_request(0x9201)) return false;
+    aging_host = host_id;
+    aging_session = session_id;
+    aging_completed = 0U;
+    aging_rest_counted = false;
+    aging_phase = AGE_STARTING;
+    return true;
+}
+static void aging_tick(uint32_t now)
+{
+    if (!aging_phase) return;
+    if (!ScreenLink_Healthy() || host_id != aging_host ||
+        !(snapshot[15] & 128U) || Sw_Get16(snapshot + 16) != 0 ||
+        snapshot[14] == APP_EYE_ABSENT || (!pending && result != SW_OK)) {
+        aging_phase = AGE_OFF; dirty = true; return;
+    }
+    uint8_t state = snapshot[12];
+    if (aging_phase == AGE_STARTING) {
+        /* ACK alone does not prove actuation. Time the confirmed new session. */
+        if (state == APP_STATE_RUNNING && session_id != aging_session &&
+            snapshot[13] == APP_MODE_AUTO && Sw_Get32(snapshot + 20) == UINT32_MAX) {
+            aging_session = session_id; aging_phase = AGE_RUNNING; aging_since = now;
+        }
+    } else if (session_id != aging_session) {
+        aging_phase = AGE_OFF;
+    } else if (aging_phase == AGE_RUNNING) {
+        if (state != APP_STATE_RUNNING) aging_phase = AGE_OFF; /* Physical trigger stop. */
+        else if (!pending && now - aging_since >= 65000U && aging_request(0x1038))
+            aging_phase = AGE_STOPPING;
+    } else if (aging_phase == AGE_STOPPING) {
+        if (!pending && (state == APP_STATE_HOMING || state == APP_STATE_IDLE) &&
+            snapshot[18] == APP_STOP_USER) {
+            aging_phase = AGE_REST; aging_since = now;
+            aging_rest_counted = false;
+        }
+    }
+    if (aging_phase == AGE_REST && !pending && state == APP_STATE_IDLE &&
+        (snapshot[15] & 4U) && !aging_rest_counted) {
+        if (aging_completed != UINT32_MAX) aging_completed++;
+        aging_rest_counted = true;
+    }
+    if (aging_phase == AGE_REST && !pending && now - aging_since >= 10000U &&
+               state == APP_STATE_IDLE && (snapshot[15] & 4U)) {
+        /* Complete real homing and zero calibration before the next start. */
+        if (aging_request(0x9201)) aging_phase = AGE_STARTING;
+    }
 }
 /* Resolve only operation errors contradicted by this exact session's state.
  * Never clear link failures, faults, or errors belonging to another session. */
@@ -116,6 +195,8 @@ void ScreenLink_Init(void)
     boot_id = Sw_BootId(HAL_GetUIDw0() ^ HAL_GetUIDw1());
     memset(&parser, 0, sizeof(parser));
     seen = pending = dirty = stop_latched = false; host_id = session_id = 0;
+    aging_phase = AGE_OFF; aging_internal = false;
+    aging_completed = 0U; aging_rest_counted = false;
     snapshot_sequence = request_sequence = 0; result = 0;
     last_heartbeat = HAL_GetTick() - SW_PERIOD_MS;
 }
@@ -137,6 +218,7 @@ void ScreenLink_Tick(void)
             (void)send(request_kind, request_sequence, request, request_length);
         }
     }
+    aging_tick(now);
     if (!ScreenLink_Healthy()) { screen_system_link_lost(); return; }
     if (dirty) { reconcile_operation_result(); dirty = false; screen_apply_system_state(snapshot, pending, result); }
 }

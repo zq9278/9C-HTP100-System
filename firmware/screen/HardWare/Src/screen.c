@@ -936,6 +936,24 @@ void screen_apply_system_state(const uint8_t *p, bool pending, uint8_t result)
   if (!pending && result == SW_OK && lv_scr_act() == ui_Factorymode &&
       (ScreenLink_LastCommand() == 0x9202 || ScreenLink_LastCommand() == 0x9203)) text = "OK";
   lv_label_set_text(request_label, text);
+  if (ScreenLink_AgingCycleActive()) {
+    lv_label_set_text_fmt(request_label, "%s %lus  Cycles:%lu",
+                         ScreenLink_AgingCycleResting() ? "STOP" : "RUN",
+                         (unsigned long)ScreenLink_AgingCycleSeconds(),
+                         (unsigned long)ScreenLink_AgingCompletedCycles());
+    if (ScreenLink_AgingCycleResting() && lv_scr_act() == ui_autoing) {
+      lv_label_set_text(ui_cut_d_l31, "00");
+      lv_label_set_text_fmt(ui_cut_d_l32, "%02lu", (unsigned long)ScreenLink_AgingCycleSeconds());
+      lv_obj_add_flag(ui_Image57, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_add_flag(ui_Container7, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_add_flag(ui_Container8, LV_OBJ_FLAG_HIDDEN);
+      screen_fault_popup_tick();
+      return;
+    }
+  } else if ((p[15] & 128U) && ScreenLink_AgingCompletedCycles() && text[0] == '\0') {
+    lv_label_set_text_fmt(request_label, "Cycles:%lu",
+                         (unsigned long)ScreenLink_AgingCompletedCycles());
+  }
   if (!pending && result == SW_OK && !open) {
     if ((p[15] & 128U) && (lv_scr_act() == ui_setting || lv_scr_act() == ui_home_page))
       _ui_screen_change(&ui_Factorymode, LV_SCR_LOAD_ANIM_NONE, 0, 0, &ui_Factorymode_screen_init);
@@ -969,11 +987,12 @@ void screen_apply_system_state(const uint8_t *p, bool pending, uint8_t result)
     if (running) lv_obj_add_flag(stop, LV_OBJ_FLAG_CLICKABLE);
     else lv_obj_clear_flag(stop, LV_OBJ_FLAG_CLICKABLE);
     bool aging = running && Sw_Get32(p + 20) == UINT32_MAX;
-    uint32_t total_s = aging ? 0 : (Sw_Get32(p + 20) + 999U) / 1000U;
+    uint32_t total_s = ScreenLink_AgingCycleActive() ? ScreenLink_AgingCycleSeconds() :
+                       aging ? 0 : (Sw_Get32(p + 20) + 999U) / 1000U;
     minutes = (int)(total_s / 60U); seconds = (int)(total_s % 60U);
     lv_obj_t *min_label = mode == 1 ? ui_cut_d_l11 : mode == 2 ? ui_cut_d_l21 : ui_cut_d_l31;
     lv_obj_t *sec_label = mode == 1 ? ui_cut_d_l12 : mode == 2 ? ui_cut_d_l22 : ui_cut_d_l32;
-    if (aging) {
+    if (aging && !ScreenLink_AgingCycleActive()) {
       lv_label_set_text(min_label, "--");
       lv_label_set_text(sec_label, "--");
     } else {

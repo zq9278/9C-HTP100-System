@@ -7,9 +7,4 @@ static inline bool HomeReference_Triggered(uint32_t status)
 {
     return (status & 0x2AU) != 0U;
 }
-/* Zero alone is insufficient. Once triggered, switch release is permitted. */
-static inline bool HomeReference_Stopped(bool triggered, uint32_t status)
-{
-    return triggered && (status & 0x400U) != 0U;
-}
 #endif

@@ -1,4 +1,5 @@
 #include "screen.h"
+#include "screen_link.h"
 #include "stm32h7xx_hal.h"
 #include "ui-myself.h"
 #include "ui.h"
@@ -26,6 +27,7 @@ unsigned sim_beep_count, sim_request_count;
 uint16_t sim_last_command;
 
 bool ScreenLink_CanPrepare(void) { return true; }
+bool ScreenLink_StartAgingCycle(float pressure) { return ScreenLink_Request(0x9201, pressure, 0); }
 bool ScreenLink_Healthy(void) { return true; }
 bool ScreenLink_Pending(void) { return false; }
 bool ScreenLink_Request(uint16_t cmd, float value, uint16_t duration) { sim_last_command = cmd; sim_request_count++; (void)value; (void)duration; return true; }
