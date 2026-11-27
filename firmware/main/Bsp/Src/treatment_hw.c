@@ -677,30 +677,23 @@ static AppFault pressure_step_once(float target_mmhg, float *measured_mmhg)
     g_ads_last_unfiltered_pressure_x10 =
         (int32_t)(unfiltered_pressure * 10.0f);
     g_ads_sample_valid = true;
-    bool was_overpressure_timing = g_overpressure.timing;
-    bool overpressure_confirmed = PressureLimit_Update(
-        &g_overpressure, unfiltered_pressure, HAL_GetTick());
-    if (unfiltered_pressure >= APP_MAX_SAFE_PRESSURE_MMHG) {
-        /* Gate motion immediately; alarm confirmation must never retain forward speed. */
+    *measured_mmhg = pressure_filter_update(unfiltered_pressure);
+    g_ads_last_pressure_x10 = (int32_t)(*measured_mmhg * 10.0f);
+    bool was_timing = g_overpressure.timing;
+    bool confirmed = PressureLimit_Update(&g_overpressure, *measured_mmhg, HAL_GetTick());
+    if (unfiltered_pressure >= APP_MAX_SAFE_PRESSURE_MMHG || g_overpressure.timing) {
         if (!pressure_set_speed(0.0f)) return pressure_begin_recovery("overpressure stop failed");
         g_pressure_retract_low_samples = 0U;
-        if (!was_overpressure_timing) {
-            LOGW("[Pressure] Over-limit timing started pressure=%ldmmHg confirm=%lums",
-                 (long)unfiltered_pressure, (unsigned long)APP_OVER_PRESSURE_CONFIRM_MS);
+        if (!was_timing && g_overpressure.timing) {
+            LOGW("[Pressure] Filtered over-limit raw_pressure=%ld filtered=%ld confirm=%lums",
+                 (long)unfiltered_pressure, (long)*measured_mmhg, (unsigned long)APP_OVER_PRESSURE_CONFIRM_MS);
         }
-        if (overpressure_confirmed) {
+        if (confirmed) {
             g_ads_overpressure_pending = true;
             return APP_FAULT_OVER_PRESSURE;
         }
-        /* Do not feed an unconfirmed spike into the display/control filter or
-         * the application's backup threshold check. */
-        *measured_mmhg = g_pressure_filter_valid ? g_pressure_filtered :
-                         APP_MAX_SAFE_PRESSURE_MMHG - 0.1f;
-        g_ads_last_pressure_x10 = (int32_t)(*measured_mmhg * 10.0f);
         return APP_FAULT_NONE;
     }
-    *measured_mmhg = pressure_filter_update(unfiltered_pressure);
-    g_ads_last_pressure_x10 = (int32_t)(*measured_mmhg * 10.0f);
     if (APP_ENABLE_PRESSURE_DIAGNOSTIC_LOG != 0U &&
         now - g_ads_last_log_ms >= APP_SENSOR_LOG_PERIOD_MS) {
         int32_t pressure_x10 = (int32_t)(*measured_mmhg * 10.0f);
@@ -930,8 +923,9 @@ static AppFault pressure_recovery_poll(float target_mmhg, float *measured_mmhg)
         LOGE("[Motor] Treatment recovery rejected nonfinite pressure");
         return APP_FAULT_OVER_PRESSURE;
     }
-    bool recovery_overpressure = PressureLimit_Update(&g_overpressure, pressure, HAL_GetTick());
-    if (pressure >= APP_MAX_SAFE_PRESSURE_MMHG) {
+    *measured_mmhg = pressure_filter_update(pressure);
+    bool recovery_overpressure = PressureLimit_Update(&g_overpressure, *measured_mmhg, HAL_GetTick());
+    if (pressure >= APP_MAX_SAFE_PRESSURE_MMHG || g_overpressure.timing) {
         /* Keep the bridge disabled while confirming; never resume into high pressure. */
         g_ads_last_raw = raw;
         g_ads_last_unfiltered_pressure_x10 = (int32_t)(pressure * 10.0f);

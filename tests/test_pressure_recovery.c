@@ -33,6 +33,17 @@ static void start(PressureStage stage) {
 }
 int main(void) {
     float measured;
+    start(PRESS_STAGE_FAST);
+    for (int i=0;i<3;i++) {tick+=20;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);}
+    pressure=741;tick+=20;
+    assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);
+    assert(g_pressure_command==0 && measured<700 && !g_overpressure.timing);
+    for(int i=0;i<100 && !g_overpressure.timing;i++) {
+        tick+=20;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);
+    }
+    assert(g_overpressure.timing && measured>=700);
+    tick+=899;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);
+    tick++;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_OVER_PRESSURE);
     start(PRESS_STAGE_RETRACT);
     tick+=4900;read_ok=false;
     assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);
