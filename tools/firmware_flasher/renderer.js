@@ -6,7 +6,7 @@ function flashProgress(step) {
   $('flash-bar').value = step;
   $('flash-progress-text').textContent = ['','1/4 · 准备固件','2/4 · 连接设备','3/4 · 下载及校验中，请勿断开连接','4/4 · 烧录完成'][step];
 }
-const roleNames = {'main':'主机控制板','screen-new':'新屏幕','screen-old':'旧屏幕','screen-nov11':'11月11日更新屏幕程序'};
+const roleNames = {'main':'主机控制板','screen-new':'旧屏幕','screen-old':'调试机屏幕','screen-nov11':'新屏幕'};
 function savePreferences() {
   if (!ready) return;
   const value = {...options(), target: document.querySelector('[name=role]:checked').value,

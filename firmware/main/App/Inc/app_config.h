@@ -7,7 +7,7 @@
 #define APP_MAX_SAFE_TEMPERATURE_C        44.0f
 #define APP_OVER_TEMPERATURE_CONFIRM_MS   5000U
 #define APP_MAX_SAFE_PRESSURE_MMHG        700.0f
-#define APP_OVER_PRESSURE_CONFIRM_MS      900U
+#define APP_OVER_PRESSURE_CONFIRM_MS      2000U
 /* Keep the tuning protocol's target range independent of the safety limit. */
 #define APP_MAX_TARGET_PRESSURE_MMHG      650.0f
 

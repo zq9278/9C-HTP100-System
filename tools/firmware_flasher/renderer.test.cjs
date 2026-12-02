@@ -38,7 +38,7 @@ test('distribution hides build controls and shows success only after resolved fl
   assert.equal(p.get('success-dialog').open,false);
   await p.get('flash').onclick();
   assert.equal(p.sent().rebuild,false);assert.equal(p.sent().preset,'Release');
-  assert.equal(p.get('flash-bar').value,4);assert.equal(p.get('flash-progress').hidden,false);assert.equal(p.get('success-dialog').open,true);assert.match(p.get('success-detail').textContent,/旧屏幕/);
+  assert.equal(p.get('flash-bar').value,4);assert.equal(p.get('flash-progress').hidden,false);assert.equal(p.get('success-dialog').open,true);assert.match(p.get('success-detail').textContent,/调试机屏幕/);
   assert.match(p.get('status').textContent,/烧录成功/);
   p.get('success-close').onclick();assert.equal(p.get('success-dialog').open,false);
   p.role.value='main';await p.role.onchange();assert.equal(p.get('status').textContent,'就绪');

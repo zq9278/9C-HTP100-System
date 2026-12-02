@@ -30,8 +30,6 @@ typedef struct {
     uint32_t last_pressure_ms;
     uint32_t last_temp_display_ms;
     uint32_t last_pressure_display_ms;
-    uint32_t last_pressure_display_filter_ms;
-    bool display_pressure_initialized;
     uint32_t last_temp_log_ms;
     float display_temperature_c;
     bool display_temperature_valid;
@@ -335,8 +333,6 @@ bool AppController_Prepare(AppMode mode, float pressure_mmhg)
     g_app.status.fault = APP_FAULT_NONE;
     g_app.count_recorded = false;
     g_app.display_temperature_valid = false;
-    g_app.display_pressure_initialized = false;
-    g_app.status.pressure_valid = false;
     g_app.status.temperature_valid = false;
     if (isfinite(pressure_mmhg) && pressure_mmhg > 0.0f && pressure_mmhg <= APP_MAX_TARGET_PRESSURE_MMHG) {
         g_app.status.settings.pressure_mmhg = pressure_mmhg;
@@ -1017,18 +1013,8 @@ static void tick_pressure(uint32_t now)
         AppController_RaiseFault(APP_FAULT_OVER_PRESSURE);
         return;
     }
-    if (!g_app.status.pressure_valid) return;
-    if (!g_app.display_pressure_initialized) {
-        g_app.status.display_pressure_mmhg = measured;
-        g_app.display_pressure_initialized = true;
-        g_app.last_pressure_display_filter_ms = now;
-    } else if (now - g_app.last_pressure_display_filter_ms >= APP_PRESSURE_DISPLAY_FILTER_MS) {
-        g_app.status.display_pressure_mmhg += APP_PRESSURE_DISPLAY_ALPHA *
-            (measured - g_app.status.display_pressure_mmhg);
-        g_app.last_pressure_display_filter_ms = now;
-    }
     if (now - g_app.last_pressure_display_ms >= APP_PRESSURE_DISPLAY_PERIOD_MS) {
-        send_float(g_app.status.mode == APP_MODE_AUTO ? SCREEN_PRESSURE_AUTO : SCREEN_PRESSURE, g_app.status.display_pressure_mmhg);
+        send_float(g_app.status.mode == APP_MODE_AUTO ? SCREEN_PRESSURE_AUTO : SCREEN_PRESSURE, measured);
         g_app.last_pressure_display_ms = now;
     }
 }

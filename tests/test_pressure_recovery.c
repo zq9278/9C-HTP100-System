@@ -42,7 +42,7 @@ int main(void) {
         tick+=20;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);
     }
     assert(g_overpressure.timing && measured>=700);
-    tick+=899;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);
+    tick+=1999;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_NONE);
     tick++;assert(TreatmentHw_PressureStep(450,&measured)==APP_FAULT_OVER_PRESSURE);
     start(PRESS_STAGE_RETRACT);
     tick+=4900;read_ok=false;
