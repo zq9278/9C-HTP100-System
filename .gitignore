@@ -1,16 +1,20 @@
-.cache/
-**/build/
-**/build_old/
-**/node_modules/
-**/__pycache__/
-*.log
-*.o
-*.elf
-*.hex
-!firmware/screen/boot/BOOT.hex
-*.bin
-*.map
-*.pyc
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
 
-**/.venv/
-out/
+# Microsoft Office / WPS temporary lock files
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+.~lock.*
+
+# EDA / CAD temporary & backup files
+__Previews/
+History/
+*.SchDocPreview
+*.PcbDocPreview
+*.bak
+*.lck
+~$*.SLD*

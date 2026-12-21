@@ -1,58 +1,28 @@
-# 9C-HTP100 主机与屏幕联合工程
+# 9C-HTP100 Project Directory Guide
 
-主机负责执行、治疗状态和计时，屏幕发送请求并显示主机确认的状态。此版本同时修改两端，必须配套升级。
+Medical device embedded project workspace structured around ISO 13485 (DHF/DMR), IEC 62304, and IEC 60601 / YY 9706 workflows.
+All folder names use ASCII English without spaces to ensure full compatibility with embedded toolchains (Keil/IAR/GCC/CMake), EDA (Altium/Cadence/KiCad), and CAD tools.
 
-本仓库创建于 2026-11-02，分支 `integration/system-reliability`。两份原仓库保持原状；导入提交保留双方 Git 历史，`baseline/imported` 标签保留合并前基线。当前只创建本地 Git 仓库，未向 GitHub 发布。
+## Directory Structure
 
-| 目录 | 内容 |
-| --- | --- |
-| `firmware/main` | STM32G070 主机，版本号 20261102 |
-| `firmware/screen` | STM32H750 屏幕及 LVGL 资源 |
-| `shared/protocol` | 公共帧格式、状态定义、压力计算与配置日志 |
-| `tools/pressure_tuner` | Electron + J-Link RTT 临时调参 |
-| `tools/firmware_flasher` | Electron + J-Link 主机/新 LCD/旧 LCD 烧录工具 |
-| `tests`、`scripts` | 回归测试、联合构建 |
-| `out` | 配对固件和 SHA-256 清单，不入 Git |
+| Folder | Subfolders | Purpose / 对应内容 |
+| :--- | :--- | :--- |
+| `00_Project_Mgmt` | *(flat)* | Schedule (WBS), meeting minutes, kickoff decks, project contacts / 项目计划、会议纪要、沟通记录 |
+| `01_Design_Dev` | *(flat)* | **DHF 设计开发文档**<br>PRD/SRS/HRS、架构与通信协议、ISO 14971/FMEA、验证确认(V&V)、评审与变更(ECN/ECO) |
+| `02_Hardware` | `01_EDA_Projects`<br>`02_Outputs_BOM`<br>`03_Test_Debug` | **硬件工程**<br>原理图/PCB源工程、打样输出(PDF原理图/BOM/Gerber/坐标)、电路计算/调试波形/改板日志 |
+| `03_Software` | `9C-HTP100-System`<br>`01_Firmware`<br>`02_Host_Tools`<br>`03_Releases` | **软件与固件**<br>主机/屏幕/协议/烧录与调参工具联合工程 (`9C-HTP100-System`)、独立固件与工具扩展目录、正式发布包(hex/bin/elf + Release Notes) |
+| `04_Mechanical` | `01_3D_Models`<br>`02_2D_Drawings`<br>`03_Harness_Label` | **结构与外观 (3D/2D)**<br>STEP/IGS/整机与PCBA装配体、DWG/DXF/板框限高图、线束/接插件/面板丝印与标签 |
+| `05_Vendor_Modules` | `01_Datasheets`<br>`02_Modules_SDK`<br>`03_Certificates` | **供应商与模块资料**<br>器件规格书/参考手册/勘误表、外购模块(电源/屏/传感器/无线)与原厂SDK、关键件安规认证(UL/TUV/CQC/RoHS) |
+| `06_Compliance_Test` | `01_Submission_Docs`<br>`02_Safety_EMC`<br>`03_Env_Reliability`<br>`04_SW_Testing` | **送检与注册检验**<br>产品技术要求(PTR)/关键件清单(CCL/CDF)/说明书、安规(60601/9706)与EMC摸底整改及报告、环试/可靠性、软件评测与网络安全 |
+| `07_Production` | `01_Release_Package`<br>`02_Flashing_Calib`<br>`03_Test_Fixtures`<br>`04_Pilot_Issues` | **生产与工艺 (DMR)**<br>冻结生产受控包、量产烧录文件与校准SOP、产测工装/治具软硬件及指导书、试产总结与不良分析(FA) |
+| `08_Company_Proprietary` | `01_Templates_Specs`<br>`02_Proprietary_Data`<br>`03_Internal_Tools` | **公司私有格式与内部体系**<br>公司QMS模板与内部规范、私有/加密格式及PLM/ERP导出数据、公司内部专用工具与公共库 |
+| `99_Archive` | *(flat)* | Superseded major versions and obsolete phase backups (e.g. `2026-06_EVT_Old/`) / 历史大版本归档 |
 
-## 文档
+## Naming & Version Conventions (建议命名规范)
 
-- [问题分析与修改说明](docs/系统整改说明.md)：已修复的问题、保留策略和验证边界。
-- [台架验收步骤](docs/台架验收.md)：启动/停止同步、异常断线、传感器、压力和调参测试。
-- [主屏通信协议](docs/通信协议.md)：状态、确认、超时和重启处理。
-- [调参工具使用](tools/pressure_tuner/README.md)：临时改参及断开恢复。
-- [烧录工具使用](tools/firmware_flasher/README.md)：双击根目录 `start_flasher.cmd`；新旧屏幕都含 BOOT。
-- 分发包：执行 `python scripts/package_flasher.py`，生成自带 J-Link、驱动和三种 Release 固件的 Windows ZIP；接收方解压运行 `HTP100-Flasher.exe`。
-- [屏幕显示修复及验收](docs/屏幕显示与烧录工具.md)：Setting 标签、启动故障背景及新旧 LCD 验证。
-
-## 构建
-
-需要 Python 3.10+、CMake、Ninja、Arm GNU 工具链。Windows 自动查找 `%LOCALAPPDATA%/stm32cube/bundles/gnu-tools-for-stm32`，也可把工具链加入 PATH。在本目录执行：
-
-```powershell
-python scripts/build.py --preset Debug
-python scripts/build.py --preset Release
-python scripts/build.py --preset Tuning
-```
-
-默认构建主机、新 LCD、旧 LCD 三种固件，复制到 `out/<preset>/`。`main.hex` 为主机，`screen-new.hex` 和 `screen-old.hex` 均为 BOOT＋屏幕程序。`Tuning` 使用主机 Tuning + 屏幕 DebugNew/DebugOld；Debug/Release 主机关闭 RTT 调参。`manifest.json` 记录各镜像的 Git 提交、工作区状态、协议版本和 SHA-256。
-
-可加 `--board main|screen-new|screen-old` 单独构建，此时只更新对应的板型 JSON 清单，不刷新全量 `manifest.json`。
-
-打开 `9C-HTP100-System.code-workspace` 可同时查看两端；主机原有 VS Code 调试配置位于 `firmware/main/.vscode`，Debug 配置会先构建再下载。
-
-本次没有烧录硬件。第一次升级时先停止治疗，通过烧录工具分别下载同一输出目录中的主机与对应 LCD 屏幕镜像；两端完成后重新上电。不要把新旧通信版本混用。构建脚本不会连接 J-Link。
-
-## 自动测试
-
-```powershell
-python scripts/test.py
-node --test tools/pressure_tuner/main.test.cjs
-python tools/pressure_tuner/test_bridge.py
-python tests/test_ihex.py
-node --test tools/firmware_flasher/backend.test.cjs tools/firmware_flasher/renderer.test.cjs
-python scripts/test_screen_ui.py
-```
-
-C 测试需要 GCC/Clang；本机也支持 `.cache/native/ziglang/zig.exe cc`。Windows 可用 `python -m pip install --target .cache/native ziglang==0.16.0` 准备编译器。断言始终开启。GitHub Actions 已配置同样的回归，但尚未推送运行。
-
-源码编译和自动测试通过不等于整机验证完成。必须按台架验收表验证真实压力、热响应、屏幕显示、串口时序和 RTT 调参，完成后才能确定这版整机可用。
+1. **File naming**: `<Project>_<Module>_<DocType>_V<Major>.<Minor>_<YYYYMMDD>.<ext>`
+   - Example: `9C-HTP100_MainBoard_SCH_V1.2_20261221.pdf`
+   - Example: `9C-HTP100_FW_V1.0.3_20261221.bin`
+2. **Board / Phase grouping**: Create sub-folders only by **board name or hardware revision** when multiple boards exist (e.g., `02_Hardware/01_EDA_Projects/MainBoard_V1.0/`, `PowerBoard_V1.0/`).
+3. **Avoid duplicate "final" copies**: Move obsolete drafts to `99_Archive` instead of naming files `_final_v2_new`.
+4. **Source code**: Keep Git repositories inside `03_Software/01_Firmware` or `02_Host_Tools`, and only place formally released build artifacts in `03_Software/03_Releases` and `07_Production/01_Release_Package`.
