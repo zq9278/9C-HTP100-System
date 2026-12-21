@@ -662,7 +662,7 @@
       {
         "filename": "05_Main_Control_PCBA_V02.kicad_sch",
         "name": "05_Main_Control_PCBA_V02",
-        "uuid": "5911001a-5ab1-4e0c-81b3-90ffa189e628"
+        "uuid": "5773390b-0bba-4378-81ae-2941ca42f927"
       }
     ],
     "used_designators": "",
@@ -670,28 +670,32 @@
   },
   "sheets": [
     [
-      "5911001a-5ab1-4e0c-81b3-90ffa189e628",
+      "5773390b-0bba-4378-81ae-2941ca42f927",
       "05_Main_Control_PCBA_V02"
     ],
     [
-      "1e38dc8f-05d4-47b9-a330-31ba1105bc29",
-      "01_Power_Charging"
+      "2f6ebf34-92fb-4900-8a82-c243b5a54811",
+      "01_Power_Input_Charger"
     ],
     [
-      "016a8c32-be1f-4004-b9b8-ab19942a2925",
-      "04_Sensor_Heater"
+      "6e406f30-9cf1-4061-90ad-4ec1ba55895f",
+      "02_Power_DC_DC_LDO"
     ],
     [
-      "3b65a25a-fd27-4de4-8a2f-0ff4e8d7bc62",
-      "02_MCU_STM32G070"
+      "01318dbb-8060-4f68-b63b-59d5533015f1",
+      "03_MCU_STM32G070"
     ],
     [
-      "bf7915d0-cedd-42a6-bc69-78229b328f66",
-      "05_Interfaces_Misc"
+      "72b1d8a6-607f-4a5e-8e22-43901d6aebb8",
+      "04_Motor_TMC5130"
     ],
     [
-      "1d80f661-1a46-456a-a83e-1b0c80d30265",
-      "03_Motor_TMC5130"
+      "6b1f4927-0942-492d-9cef-a8581b86a07e",
+      "05_Sensor_Heater"
+    ],
+    [
+      "aecb6a5c-ae4c-4aec-8d7d-487c5719e421",
+      "06_Interfaces_Misc"
     ]
   ],
   "text_variables": {},
