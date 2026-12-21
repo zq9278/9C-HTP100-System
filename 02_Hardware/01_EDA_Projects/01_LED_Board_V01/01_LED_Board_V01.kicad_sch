@@ -2,27 +2,7207 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "b6493a9b-7010-4e65-afb5-d69478d6b93e")
-	(paper "A4")
+	(uuid "bea35bba-3891-4d0a-804c-bd43dd4599e6")
+	(paper "A3")
 	(title_block
 		(title "9C-HTP100 LED Board (SLK-01_LED_V1_0)")
 		(date "2026-04-29")
 		(rev "V01")
 		(company "9C-HTP100 | Part No: 101004000100")
-		(comment 1 "Imported from Gerber/Drill manufacturing package")
-		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/01_LED_Board_V01_101004000100")
+		(comment 1 "Reconstructed from Gerber copper connectivity, Drills, BOM & Pick-and-Place")
 	)
-	(lib_symbols)
-	(text "Project: 9C-HTP100 LED Board (SLK-01_LED_V1_0)\nERP Part No: 101004000100  |  Rev: V01  |  Layers: 2L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/01_LED_Board_V01_101004000100\nPDF Schematic/Drawing: 灯板_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+	(lib_symbols
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Local:GH1.25-3P_SHIELD"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "P"
+				(at -7.62 9.53 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BM03B-GHS-TBT"
+				(at -7.62 -9.53 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GH1.25-3P_SHIELD_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "GH1.25-3P_SHIELD_1_1"
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "SHIELD1"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -5.08 180)
+					(length 2.54)
+					(name "SHIELD2"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Local:XL-3528RGBW-WS2812B"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at -5.08 6.99 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "XL-3528RGBW-WS2812B"
+				(at -5.08 -6.99 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "XL-3528RGBW-WS2812B_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "XL-3528RGBW-WS2812B_1_1"
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "DOUT"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.143 1.143)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+3V3"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(rectangle
+		(start 17.78 30.48)
+		(end 81.28 254)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 45 90 150 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "188d2a41-9e2c-4ed9-aa59-90c644f96f1b")
+	)
+	(rectangle
+		(start 86.36 30.48)
+		(end 403.86 254)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 45 90 150 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "e19440f9-a103-4a28-9b3d-73f6eb857fcf")
+	)
+	(text "1. Input (P1) & Tail (R1)"
 		(exclude_from_sim no)
-		(at 35.56 50.8 0)
+		(at 20.32 32.38 0)
 		(effects
 			(font
-				(size 2 2)
+				(size 1.78 1.78)
+				(bold yes)
 			)
 			(justify left top)
 		)
-		(uuid "58dcad37-d19f-4b07-a622-e555ceb5332e")
+		(uuid "4fe11ca3-8f9f-47d2-a5f8-26378c9f52ce")
+	)
+	(text "9C-HTP100 STATUS LED RING (15x WS2812B RGBW DAISY-CHAIN)\nSUPPLY: +3V3 FROM MAINBOARD P8 (TYP 90mA / PEAK 300mA) | LOCAL 100nF PER LED\nSIGNAL: SINGLE-WIRE NRZ 800kHz (P1.2 -> D15..D1 -> R1 510R TAIL TERMINATION)"
+		(exclude_from_sim no)
+		(at 17.78 12.7 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+				(color 20 50 180 1)
+			)
+			(justify left top)
+		)
+		(uuid "552a3d9d-8ec9-4c59-a3f4-dd448fa32ea5")
+	)
+	(text "GH1.25-3P Entry | 510R Tail"
+		(exclude_from_sim no)
+		(at 20.32 35.68 0)
+		(effects
+			(font
+				(size 1.14 1.14)
+			)
+			(justify left top)
+		)
+		(uuid "6d08781a-3a68-4f66-b16c-59fbc1caf0aa")
+	)
+	(text "Left-to-Right Flow | Top +3V3 Rail | Continuous Bottom GND Bus per Row"
+		(exclude_from_sim no)
+		(at 88.9 35.68 0)
+		(effects
+			(font
+				(size 1.14 1.14)
+			)
+			(justify left top)
+		)
+		(uuid "a3c87ab4-8a82-45dc-a528-712892a34e02")
+	)
+	(text "2. 15x WS2812B RGBW LED Ring Daisy-Chain (D15 -> D1)"
+		(exclude_from_sim no)
+		(at 88.9 32.38 0)
+		(effects
+			(font
+				(size 1.78 1.78)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "ac5dc953-9be6-41ac-8117-4ca98133ecd7")
+	)
+	(junction
+		(at 231.14 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "00b11e92-9fa8-4b5d-aac5-7b527c072cac")
+	)
+	(junction
+		(at 231.14 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "066f8a9d-7c0b-4c1d-890b-7fea174e063a")
+	)
+	(junction
+		(at 251.46 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ec4ecc7-c36b-4e5c-9067-6be49da0b729")
+	)
+	(junction
+		(at 289.56 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "122eb737-437b-4346-80cf-d4d212209160")
+	)
+	(junction
+		(at 160.02 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "125adefc-1fc8-4b7b-8fb5-818fe9100bcd")
+	)
+	(junction
+		(at 309.88 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1e56e37d-406f-4744-9334-058fb3e2afa1")
+	)
+	(junction
+		(at 231.14 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2307bdcc-57bf-4764-9c7d-319decb36264")
+	)
+	(junction
+		(at 347.98 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2b089d64-c64a-49a7-97f9-fef7cec09beb")
+	)
+	(junction
+		(at 134.62 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2b2e634a-f6b1-45d6-8aa8-836733074cbf")
+	)
+	(junction
+		(at 193.04 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2e146455-899a-4036-b4d6-557411992453")
+	)
+	(junction
+		(at 347.98 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "37f294c1-4c50-4368-abfa-1ace8c191ad6")
+	)
+	(junction
+		(at 114.3 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3cc87c45-63de-4b27-905a-53a81c412b87")
+	)
+	(junction
+		(at 114.3 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3e8b0888-ebc9-481d-8e91-180431d631f4")
+	)
+	(junction
+		(at 309.88 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3f744c19-323f-4da4-8b21-a8dc327d8aee")
+	)
+	(junction
+		(at 251.46 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "440b1713-6455-4c78-8b9b-45937166c0d4")
+	)
+	(junction
+		(at 347.98 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "44e7601c-ecee-48d1-a83b-e51daba17915")
+	)
+	(junction
+		(at 50.8 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4c95513d-2a8e-4c0a-a46f-2ef673942e76")
+	)
+	(junction
+		(at 347.98 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "575c5c28-c10e-4613-b483-c88987f59c3a")
+	)
+	(junction
+		(at 289.56 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5abdbd4c-38b6-4d8a-8196-0ac2d62e350a")
+	)
+	(junction
+		(at 134.62 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "67537965-6fc4-454c-b7e2-83ee0787c7a2")
+	)
+	(junction
+		(at 231.14 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "685998b7-d1ca-4a3b-9cb8-2440cee15b92")
+	)
+	(junction
+		(at 172.72 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "68e93c43-5467-40d2-b8b4-1b7cee280dcd")
+	)
+	(junction
+		(at 289.56 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6b7f3d84-295d-44c7-af0b-8c0850f8463e")
+	)
+	(junction
+		(at 73.66 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6c596a3c-a7d4-43a1-aabc-ad3867e34e20")
+	)
+	(junction
+		(at 193.04 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6d484c38-381a-4d0e-a2ed-03d7cfadb7e0")
+	)
+	(junction
+		(at 251.46 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "747c8283-8d49-4d13-8392-0e0f6949dd64")
+	)
+	(junction
+		(at 231.14 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "75a42f3d-9b10-4b0d-aec1-06b1c2295619")
+	)
+	(junction
+		(at 347.98 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7655779c-8a94-4bef-87d9-ab294d99a2e1")
+	)
+	(junction
+		(at 251.46 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "793da7d5-e785-4c81-8efe-2369588951ab")
+	)
+	(junction
+		(at 193.04 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7fb49dc7-10e1-4c91-b0b5-ece2fabf240e")
+	)
+	(junction
+		(at 134.62 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "80030536-f8fe-496e-92b7-4fd38f078f48")
+	)
+	(junction
+		(at 144.78 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "82fd1f1c-e0bd-40ec-8f53-e12271afd9de")
+	)
+	(junction
+		(at 144.78 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "839bd7ea-6e03-426c-93b1-2c9458f85643")
+	)
+	(junction
+		(at 193.04 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8bc6e02d-c8bf-43fe-8fb2-dbab6d8b59ca")
+	)
+	(junction
+		(at 134.62 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8f0c02ca-1348-476d-b63d-99e4f101f39f")
+	)
+	(junction
+		(at 114.3 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "93980615-8448-44b7-a58f-69f742f6863b")
+	)
+	(junction
+		(at 289.56 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "953b62a2-fb99-4026-b78e-25d26b787b1b")
+	)
+	(junction
+		(at 289.56 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "956c6c88-6101-493c-a93e-bcf8b51aa7dc")
+	)
+	(junction
+		(at 172.72 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "95ce7474-17c4-46fb-830b-d60d8dbacd0e")
+	)
+	(junction
+		(at 193.04 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "991efc41-0ac8-4683-9cd5-d0af14709f6b")
+	)
+	(junction
+		(at 172.72 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9a25aa0a-02d4-4ed7-8461-bc29dcf1a1e8")
+	)
+	(junction
+		(at 144.78 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9b250269-a533-439c-8c29-3ce137176aed")
+	)
+	(junction
+		(at 309.88 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a4051816-bebd-43e2-a47a-8a5f289b9898")
+	)
+	(junction
+		(at 347.98 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a9ec0568-8129-4f9f-be3a-700741763a47")
+	)
+	(junction
+		(at 172.72 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ad37fcaf-faad-4960-aa47-624899a3bfa0")
+	)
+	(junction
+		(at 309.88 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bdcd50a8-8323-44a8-9457-3eda817bd75e")
+	)
+	(junction
+		(at 134.62 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c31d4899-004d-4b80-a906-8afa4b43e316")
+	)
+	(junction
+		(at 193.04 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cb25d9c3-4c1c-4cf9-af59-ca018b3c566a")
+	)
+	(junction
+		(at 231.14 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cc40bc15-9d63-41da-a31a-73fa6c29a546")
+	)
+	(junction
+		(at 172.72 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cec0266e-5b3d-48fd-ab24-516b44e78ea8")
+	)
+	(junction
+		(at 251.46 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d8b384f0-6918-4128-b0fe-4e02b3041ff6")
+	)
+	(junction
+		(at 309.88 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e284117a-e34f-4971-a5ff-a44ddf692725")
+	)
+	(junction
+		(at 309.88 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e43daa16-1923-486b-b53c-aa03cd300aba")
+	)
+	(junction
+		(at 172.72 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e5c597a5-5b92-4b4e-aeee-ed43275dcbae")
+	)
+	(junction
+		(at 114.3 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e77ab8c1-2309-4b75-9e73-2260ab0a8b8a")
+	)
+	(junction
+		(at 50.8 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e82ab3b0-caaf-43a5-bed2-a647afe1f078")
+	)
+	(junction
+		(at 289.56 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f877ca85-161b-4c7a-b35b-62b8813d4b0c")
+	)
+	(junction
+		(at 251.46 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f91b11e5-07c5-49a2-99cb-afc7925a158f")
+	)
+	(junction
+		(at 134.62 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f9b38d1d-8273-4368-bfe0-f4af71fa26e0")
+	)
+	(wire
+		(pts
+			(xy 335.28 139.7) (xy 340.36 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0230914f-9ed0-4ca6-8028-da1e98aa6b37")
+	)
+	(wire
+		(pts
+			(xy 347.98 132.08) (xy 347.98 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0252c744-713f-4775-bc17-0600d19d9497")
+	)
+	(wire
+		(pts
+			(xy 243.84 81.28) (xy 276.86 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "055d5637-5d9a-40e6-b5e5-a76b3b6bf3ba")
+	)
+	(wire
+		(pts
+			(xy 127 71.12) (xy 127 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0705400d-f1aa-42cf-a02a-310948854537")
+	)
+	(wire
+		(pts
+			(xy 309.88 204.47) (xy 309.88 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07d5d71c-fc86-43e1-a406-2f1664f9be03")
+	)
+	(wire
+		(pts
+			(xy 106.68 139.7) (xy 99.06 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07fefa36-7c09-4aff-a71f-e9c5f07eb8eb")
+	)
+	(wire
+		(pts
+			(xy 45.72 68.58) (xy 58.42 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "080a76e0-cf0f-4329-8140-eee9dc6ec318")
+	)
+	(wire
+		(pts
+			(xy 238.76 139.7) (xy 243.84 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09fb7de9-0f52-467a-9992-9ed57ad96848")
+	)
+	(wire
+		(pts
+			(xy 302.26 218.44) (xy 335.28 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c6fddbc-6e58-4c1f-80b6-d9d79973118c")
+	)
+	(wire
+		(pts
+			(xy 160.02 208.28) (xy 165.1 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c7c78ec-6a6f-4609-8f43-997114493305")
+	)
+	(wire
+		(pts
+			(xy 134.62 212.09) (xy 134.62 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d7fa9af-6e75-4eab-ae96-24488ffc1708")
+	)
+	(wire
+		(pts
+			(xy 114.3 121.92) (xy 368.3 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f7712f3-4ed0-462e-816c-0381be440b49")
+	)
+	(wire
+		(pts
+			(xy 160.02 88.9) (xy 160.02 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12d23aae-8292-47ca-b34e-cb3a2ee93d63")
+	)
+	(wire
+		(pts
+			(xy 251.46 74.93) (xy 251.46 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13bd006b-cdcc-45ea-8924-020d19941432")
+	)
+	(wire
+		(pts
+			(xy 172.72 78.74) (xy 172.72 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16f23031-e876-4e25-87c0-3399e716bc71")
+	)
+	(wire
+		(pts
+			(xy 360.68 71.12) (xy 360.68 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "184eff61-529d-4638-873b-60d705670050")
+	)
+	(wire
+		(pts
+			(xy 73.66 53.34) (xy 73.66 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19367711-de68-4b40-b1b7-f105be30cfda")
+	)
+	(wire
+		(pts
+			(xy 347.98 63.5) (xy 347.98 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1aec1826-b71e-4924-963d-0ae6b2a246a2")
+	)
+	(wire
+		(pts
+			(xy 276.86 208.28) (xy 281.94 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cd0b976-4a5a-48d6-a3b2-85aa5e929111")
+	)
+	(wire
+		(pts
+			(xy 289.56 215.9) (xy 289.56 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d9ae89f-8d6a-4841-aed3-6d50c8d694b4")
+	)
+	(wire
+		(pts
+			(xy 297.18 71.12) (xy 302.26 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21a74042-d648-4665-8f7d-c411202b440d")
+	)
+	(wire
+		(pts
+			(xy 50.8 88.9) (xy 114.3 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24ac03d9-2425-47f7-9ea7-7cb4eabb3176")
+	)
+	(wire
+		(pts
+			(xy 180.34 208.28) (xy 185.42 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25345881-0550-41ca-8a85-9fff9e526fcf")
+	)
+	(wire
+		(pts
+			(xy 193.04 135.89) (xy 193.04 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26fbd3f3-078b-4e7c-b9b6-a58bea141efe")
+	)
+	(wire
+		(pts
+			(xy 335.28 81.28) (xy 335.28 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2728e6bf-97b2-422c-a72f-8cee80445c81")
+	)
+	(wire
+		(pts
+			(xy 243.84 218.44) (xy 276.86 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29138f69-1775-4856-adf6-bfc5fe231ceb")
+	)
+	(wire
+		(pts
+			(xy 160.02 71.12) (xy 165.1 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "299c2e46-3d0e-4548-b393-82b2bdf034a3")
+	)
+	(wire
+		(pts
+			(xy 355.6 139.7) (xy 360.68 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a40e3d2-da96-4cd9-9370-7275f3cee53a")
+	)
+	(wire
+		(pts
+			(xy 335.28 218.44) (xy 335.28 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f47b5cb-a137-4e65-8c37-ec71c24d193f")
+	)
+	(wire
+		(pts
+			(xy 289.56 147.32) (xy 289.56 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fbe527b-1c93-4ac7-af8c-075c0a7e0f3f")
+	)
+	(wire
+		(pts
+			(xy 114.3 200.66) (xy 114.3 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30f76318-1e62-49a1-86bd-c9f1952e4208")
+	)
+	(wire
+		(pts
+			(xy 231.14 63.5) (xy 231.14 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "312c70c1-1cd5-4773-9ff2-f400924344bd")
+	)
+	(wire
+		(pts
+			(xy 347.98 200.66) (xy 347.98 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3157eb2e-7a1a-43a0-9d01-f5843cac9043")
+	)
+	(wire
+		(pts
+			(xy 243.84 149.86) (xy 276.86 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3255dc4c-0113-4a78-b9d1-776710868caa")
+	)
+	(wire
+		(pts
+			(xy 45.72 78.74) (xy 50.8 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3263e0c9-a33b-492c-abb2-b7dd57cfcf71")
+	)
+	(wire
+		(pts
+			(xy 335.28 149.86) (xy 335.28 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3444f1f8-c057-499d-9b3a-1252e083dcf1")
+	)
+	(wire
+		(pts
+			(xy 360.68 149.86) (xy 381 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "377d56f0-13d5-47bf-b772-30f846ea22f2")
+	)
+	(wire
+		(pts
+			(xy 106.68 208.28) (xy 99.06 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39b56c82-b8e0-43c2-8db3-c45133e43ef2")
+	)
+	(wire
+		(pts
+			(xy 355.6 208.28) (xy 360.68 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a77d76d-6902-4756-bd40-ea6d54381130")
+	)
+	(wire
+		(pts
+			(xy 172.72 215.9) (xy 172.72 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ae729de-a9e6-41c8-ae48-25d12e4443e9")
+	)
+	(wire
+		(pts
+			(xy 231.14 215.9) (xy 231.14 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d6036c0-9fa5-48be-b550-0c4e1ac425c1")
+	)
+	(wire
+		(pts
+			(xy 172.72 132.08) (xy 172.72 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e545b51-bd4e-495e-b151-c4363953c286")
+	)
+	(wire
+		(pts
+			(xy 276.86 71.12) (xy 281.94 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ea77c57-50aa-4a1b-8943-3258b102787c")
+	)
+	(wire
+		(pts
+			(xy 172.72 147.32) (xy 172.72 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3edf4850-3d43-4638-808f-4fd67600f2bc")
+	)
+	(wire
+		(pts
+			(xy 243.84 208.28) (xy 243.84 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f274a4c-7417-4f8d-99ac-84dffaf0638b")
+	)
+	(wire
+		(pts
+			(xy 302.26 149.86) (xy 335.28 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41fc278c-df6b-4c2b-a08d-343f85095e67")
+	)
+	(wire
+		(pts
+			(xy 289.56 200.66) (xy 289.56 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "450218da-0029-42c4-a6fb-d796f6bc4a0b")
+	)
+	(wire
+		(pts
+			(xy 58.42 53.34) (xy 114.3 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46a6c098-3ca3-4a09-b384-83bc03cd8e7a")
+	)
+	(wire
+		(pts
+			(xy 243.84 71.12) (xy 243.84 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47cf9a33-eaa4-4fc7-9ba8-a72bd5f8ac84")
+	)
+	(wire
+		(pts
+			(xy 45.72 71.12) (xy 106.68 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48c99a27-1bbb-48fc-ad4e-f448b2eaf78b")
+	)
+	(wire
+		(pts
+			(xy 193.04 67.31) (xy 193.04 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "497e9c3e-3530-4d11-96f1-d01ec516c436")
+	)
+	(wire
+		(pts
+			(xy 360.68 208.28) (xy 360.68 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49ef58cf-2893-40ce-b96b-ea603d3f443a")
+	)
+	(wire
+		(pts
+			(xy 160.02 81.28) (xy 160.02 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f299410-dc9d-4c84-8e7b-4fd106a699c1")
+	)
+	(wire
+		(pts
+			(xy 185.42 81.28) (xy 218.44 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f339299-816b-4b60-9d04-eb45b88478e9")
+	)
+	(wire
+		(pts
+			(xy 238.76 71.12) (xy 243.84 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "505e981b-acf2-4d30-b9f2-e37fb12cedee")
+	)
+	(wire
+		(pts
+			(xy 276.86 218.44) (xy 276.86 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "506b4b06-9a71-46d9-a6fd-3dcfa601abb9")
+	)
+	(wire
+		(pts
+			(xy 144.78 88.9) (xy 144.78 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5411ae4b-08f9-4985-a04a-af3dc7b38acb")
+	)
+	(wire
+		(pts
+			(xy 289.56 63.5) (xy 289.56 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "559f3e52-55a2-425f-86d8-33efb84e9e40")
+	)
+	(wire
+		(pts
+			(xy 368.3 204.47) (xy 368.3 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55fb3715-0471-43b6-bfc3-c41da83fd82f")
+	)
+	(wire
+		(pts
+			(xy 276.86 81.28) (xy 276.86 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "577d916e-b1a0-44c9-89b2-2e66188dd66d")
+	)
+	(wire
+		(pts
+			(xy 160.02 149.86) (xy 160.02 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57938679-2371-431f-a8d1-9f4d1efd7073")
+	)
+	(wire
+		(pts
+			(xy 309.88 74.93) (xy 309.88 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6212932b-a419-405f-8794-a38cd9e61985")
+	)
+	(wire
+		(pts
+			(xy 251.46 143.51) (xy 251.46 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62db5c2c-7bb6-425b-9d8a-4c628b743a7b")
+	)
+	(wire
+		(pts
+			(xy 114.3 121.92) (xy 114.3 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "640e58ec-2b54-4950-9ce7-57ac4bad3cbb")
+	)
+	(wire
+		(pts
+			(xy 121.92 139.7) (xy 127 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64f6e143-1323-4004-81d1-03e5bbaa3c45")
+	)
+	(wire
+		(pts
+			(xy 114.3 132.08) (xy 114.3 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65a4731d-3dc1-4db2-aa8d-06c1662fe422")
+	)
+	(wire
+		(pts
+			(xy 185.42 208.28) (xy 185.42 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67a283f7-4a78-4cd3-9c96-2c3fb70db94b")
+	)
+	(wire
+		(pts
+			(xy 302.26 208.28) (xy 302.26 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68011d85-2253-4117-9972-3076c1a06864")
+	)
+	(wire
+		(pts
+			(xy 185.42 218.44) (xy 218.44 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69cbcb02-5444-4d90-96bf-05deb1b7249f")
+	)
+	(wire
+		(pts
+			(xy 251.46 212.09) (xy 251.46 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a085322-cab6-4a09-a1d9-d8c2dfae4c20")
+	)
+	(wire
+		(pts
+			(xy 193.04 212.09) (xy 193.04 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a2aa9fb-2142-4db2-81a1-81327e988ef2")
+	)
+	(wire
+		(pts
+			(xy 289.56 132.08) (xy 289.56 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ba78454-d48d-4ef9-a454-f20185980aa5")
+	)
+	(wire
+		(pts
+			(xy 360.68 81.28) (xy 381 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f8a70ba-63ae-44e9-b2bd-494faa03ac10")
+	)
+	(wire
+		(pts
+			(xy 180.34 71.12) (xy 185.42 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72034863-d6d7-455a-a3dd-840a7f3942fe")
+	)
+	(wire
+		(pts
+			(xy 231.14 132.08) (xy 231.14 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76d2486f-5f3a-412b-89a1-220e8fc571b6")
+	)
+	(wire
+		(pts
+			(xy 58.42 68.58) (xy 58.42 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a90ec05-558b-46a7-aa63-002262aeb2af")
+	)
+	(wire
+		(pts
+			(xy 127 149.86) (xy 160.02 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d063455-db2b-463a-92d0-c0bc072ab509")
+	)
+	(wire
+		(pts
+			(xy 114.3 215.9) (xy 114.3 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d06d9da-099b-46ee-8bee-4b1117a7861c")
+	)
+	(wire
+		(pts
+			(xy 368.3 135.89) (xy 368.3 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d89303c-978e-482c-b275-b68ccfc1fc05")
+	)
+	(wire
+		(pts
+			(xy 114.3 78.74) (xy 114.3 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ef5056a-c843-4e4d-9d74-f5070984dbd1")
+	)
+	(wire
+		(pts
+			(xy 193.04 74.93) (xy 193.04 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f0450e6-5032-417b-b0fe-b1ab18c38b9f")
+	)
+	(wire
+		(pts
+			(xy 302.26 139.7) (xy 302.26 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "813ed525-4c9c-4b54-901c-4a8fb9ee5f7b")
+	)
+	(wire
+		(pts
+			(xy 45.72 73.66) (xy 50.8 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8156f903-97f6-40bb-b61c-5607f69c2abe")
+	)
+	(wire
+		(pts
+			(xy 368.3 212.09) (xy 368.3 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89f29f54-229b-4073-adf0-c17374486adc")
+	)
+	(wire
+		(pts
+			(xy 134.62 67.31) (xy 134.62 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a1e29a6-f581-4af8-a2fb-91b2c5eced99")
+	)
+	(wire
+		(pts
+			(xy 121.92 208.28) (xy 127 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bc15320-123b-428a-885e-68d16c997bc3")
+	)
+	(wire
+		(pts
+			(xy 218.44 71.12) (xy 223.52 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f75fb72-4e8f-45e0-b4c6-3ad6c2a65a01")
+	)
+	(wire
+		(pts
+			(xy 114.3 226.06) (xy 368.3 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "908467f5-5951-4cd7-b444-6245d29219cb")
+	)
+	(wire
+		(pts
+			(xy 45.72 76.2) (xy 50.8 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "915eeb5a-b055-40ce-a2c5-d34a5a5b7563")
+	)
+	(wire
+		(pts
+			(xy 218.44 149.86) (xy 218.44 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "927d4c71-7b4e-4e2b-8c9a-31f93d2274ef")
+	)
+	(wire
+		(pts
+			(xy 134.62 143.51) (xy 134.62 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "947fe6da-5fd8-4cc1-9b44-7643d2adb820")
+	)
+	(wire
+		(pts
+			(xy 360.68 218.44) (xy 381 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95f4aa21-7163-4f82-972b-a37a38d542e1")
+	)
+	(wire
+		(pts
+			(xy 347.98 78.74) (xy 347.98 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96593396-829d-4eaa-a005-560cd4b6cf86")
+	)
+	(wire
+		(pts
+			(xy 309.88 135.89) (xy 309.88 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96b8bb20-2227-419d-a5eb-22cad34f1290")
+	)
+	(wire
+		(pts
+			(xy 172.72 200.66) (xy 172.72 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98ec8003-50da-4363-8393-04ba5decf7fb")
+	)
+	(wire
+		(pts
+			(xy 218.44 81.28) (xy 218.44 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "993273fc-7ebc-406b-ba98-223554d62599")
+	)
+	(wire
+		(pts
+			(xy 144.78 157.48) (xy 144.78 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c3df088-630b-435d-86b0-9e3971895168")
+	)
+	(wire
+		(pts
+			(xy 297.18 139.7) (xy 302.26 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cbd7679-464b-4a8a-a86d-18c16c7a561a")
+	)
+	(wire
+		(pts
+			(xy 243.84 139.7) (xy 243.84 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e3d387c-cb4a-4973-b252-629f730624c6")
+	)
+	(wire
+		(pts
+			(xy 193.04 204.47) (xy 193.04 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e9e672f-23af-4445-a6ae-428724305aa9")
+	)
+	(wire
+		(pts
+			(xy 347.98 215.9) (xy 347.98 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f0ff009-309e-403a-9de7-0f151033cdc5")
+	)
+	(wire
+		(pts
+			(xy 114.3 63.5) (xy 114.3 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a300f124-db73-4b70-ad32-dc0b74b1e679")
+	)
+	(wire
+		(pts
+			(xy 302.26 71.12) (xy 302.26 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3fec366-da0e-4a08-86bb-98319ccb7314")
+	)
+	(wire
+		(pts
+			(xy 218.44 139.7) (xy 223.52 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa458ecc-0d34-4b9f-b419-7a05a8348b05")
+	)
+	(wire
+		(pts
+			(xy 144.78 226.06) (xy 144.78 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae7bc629-6ffc-4c19-ac01-f88f58e468f8")
+	)
+	(wire
+		(pts
+			(xy 360.68 139.7) (xy 360.68 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aef69506-58c7-4d69-9462-71f4f248163c")
+	)
+	(wire
+		(pts
+			(xy 231.14 200.66) (xy 231.14 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2ef4297-7fc8-45bf-bd84-f8059c2ca055")
+	)
+	(wire
+		(pts
+			(xy 114.3 88.9) (xy 368.3 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4c4acd2-853c-4947-93a3-7064954cdd9d")
+	)
+	(wire
+		(pts
+			(xy 335.28 208.28) (xy 340.36 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b563323f-db8b-4159-9b4c-6c8bd3c697cb")
+	)
+	(wire
+		(pts
+			(xy 45.72 158.75) (xy 45.72 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9569807-b141-4cba-9994-78c98573c3cc")
+	)
+	(wire
+		(pts
+			(xy 218.44 218.44) (xy 218.44 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9cc450c-3bbd-4353-ae0b-41bc117fcffe")
+	)
+	(wire
+		(pts
+			(xy 231.14 78.74) (xy 231.14 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc51538b-55a9-46d0-a456-e225da98af27")
+	)
+	(wire
+		(pts
+			(xy 368.3 67.31) (xy 368.3 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcad90ff-774f-4197-8f98-01860c8dedb1")
+	)
+	(wire
+		(pts
+			(xy 114.3 53.34) (xy 368.3 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd683aef-e1b8-4919-b014-cc3de6cdaed8")
+	)
+	(wire
+		(pts
+			(xy 368.3 74.93) (xy 368.3 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bee16f5f-a413-4cd8-9023-8bb14b45e8d4")
+	)
+	(wire
+		(pts
+			(xy 134.62 204.47) (xy 134.62 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c17462bc-1a3c-4983-9821-14d7c94dec79")
+	)
+	(wire
+		(pts
+			(xy 355.6 71.12) (xy 360.68 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6019e4d-f1ff-4646-ba35-ca032fea257c")
+	)
+	(wire
+		(pts
+			(xy 185.42 139.7) (xy 185.42 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c673a12f-b9c0-4f94-8ade-866e0917930a")
+	)
+	(wire
+		(pts
+			(xy 45.72 166.37) (xy 45.72 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca8a02ac-6608-478b-8981-deb912efb7c2")
+	)
+	(wire
+		(pts
+			(xy 180.34 139.7) (xy 185.42 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb1f263a-bf90-4543-aaf1-eb0ceae1fc47")
+	)
+	(wire
+		(pts
+			(xy 160.02 139.7) (xy 165.1 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd0fa9f5-d50e-4bf6-bf08-2a8a2dacfbc6")
+	)
+	(wire
+		(pts
+			(xy 302.26 81.28) (xy 335.28 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d07c261d-680a-4779-b752-817be2cc02b3")
+	)
+	(wire
+		(pts
+			(xy 127 139.7) (xy 127 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1aa8869-63fa-48cd-b65c-e0fb8eebf788")
+	)
+	(wire
+		(pts
+			(xy 251.46 135.89) (xy 251.46 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2bc522b-b3ed-4f61-8879-ce559e032ff4")
+	)
+	(wire
+		(pts
+			(xy 127 208.28) (xy 127 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d52307dc-e106-485c-86fd-2722b45e0d9b")
+	)
+	(wire
+		(pts
+			(xy 276.86 149.86) (xy 276.86 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d624a1de-e28e-4378-a9cb-4a9aec8e506e")
+	)
+	(wire
+		(pts
+			(xy 121.92 71.12) (xy 127 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6c911ab-42cf-4a9b-80ef-9d4741f47e0d")
+	)
+	(wire
+		(pts
+			(xy 134.62 135.89) (xy 134.62 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7a6c30e-de17-458c-a001-f8b3995532cb")
+	)
+	(wire
+		(pts
+			(xy 335.28 71.12) (xy 340.36 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d862ae36-efcc-4d9e-8815-25f0cfa5c5d8")
+	)
+	(wire
+		(pts
+			(xy 276.86 139.7) (xy 281.94 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9ae947b-9316-47e2-aed7-1c399340790a")
+	)
+	(wire
+		(pts
+			(xy 218.44 208.28) (xy 223.52 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da16d16f-f3d5-4e72-9382-8ff268bdc78c")
+	)
+	(wire
+		(pts
+			(xy 114.3 157.48) (xy 368.3 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc2ff0a2-0047-427d-a88f-fabfac5cc2a7")
+	)
+	(wire
+		(pts
+			(xy 309.88 212.09) (xy 309.88 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc6c3b8d-0088-4421-b723-79f146f1e3ce")
+	)
+	(wire
+		(pts
+			(xy 114.3 190.5) (xy 368.3 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e49191ff-856f-41a4-b852-a1cdaa1978b1")
+	)
+	(wire
+		(pts
+			(xy 289.56 78.74) (xy 289.56 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8b3171c-8670-4e96-b401-7bea9bc32ac1")
+	)
+	(wire
+		(pts
+			(xy 114.3 147.32) (xy 114.3 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e940da5c-2b76-45cf-b9e0-e3e6fc439991")
+	)
+	(wire
+		(pts
+			(xy 368.3 143.51) (xy 368.3 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e96bf0c0-9a70-4f90-87cb-8ac0d288a584")
+	)
+	(wire
+		(pts
+			(xy 309.88 67.31) (xy 309.88 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eaf95302-f7d7-487a-b20d-9d753b67e32b")
+	)
+	(wire
+		(pts
+			(xy 134.62 74.93) (xy 134.62 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb871624-d36e-427d-83fc-2b1294779312")
+	)
+	(wire
+		(pts
+			(xy 127 81.28) (xy 160.02 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecd9f6e9-145c-4d92-956e-6ca026d1a02c")
+	)
+	(wire
+		(pts
+			(xy 347.98 147.32) (xy 347.98 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee620844-154d-4b15-b167-7f02e3ecd8da")
+	)
+	(wire
+		(pts
+			(xy 185.42 149.86) (xy 218.44 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef05dce6-a8f5-42d9-a872-369a5b3ca9f7")
+	)
+	(wire
+		(pts
+			(xy 185.42 71.12) (xy 185.42 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f072ae7c-f140-412f-8fb1-6aff69cbbdfd")
+	)
+	(wire
+		(pts
+			(xy 309.88 143.51) (xy 309.88 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2238a2e-ee29-46bf-88e4-85ad5edc9ea3")
+	)
+	(wire
+		(pts
+			(xy 114.3 190.5) (xy 114.3 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f35b42a3-c4fc-4d32-97f1-c3980ea0c2a7")
+	)
+	(wire
+		(pts
+			(xy 238.76 208.28) (xy 243.84 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f661d82f-d99a-4f72-8968-37aa17ee9972")
+	)
+	(wire
+		(pts
+			(xy 297.18 208.28) (xy 302.26 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7c590ee-8212-43d2-a44b-682d8bbf928e")
+	)
+	(wire
+		(pts
+			(xy 160.02 218.44) (xy 160.02 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8177bdd-b0c8-4c9a-8407-33703861fcde")
+	)
+	(wire
+		(pts
+			(xy 50.8 73.66) (xy 50.8 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9235267-fa88-47ac-8b77-eedff4e4f897")
+	)
+	(wire
+		(pts
+			(xy 127 218.44) (xy 160.02 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "faa94024-59bc-41ce-acee-94ca2c12efaf")
+	)
+	(wire
+		(pts
+			(xy 251.46 204.47) (xy 251.46 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fae1ca7e-a8f6-4ec2-a6b7-2e5dcaaa883c")
+	)
+	(wire
+		(pts
+			(xy 231.14 147.32) (xy 231.14 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd098cf4-d4f0-4d61-9c40-1130fc59d86b")
+	)
+	(wire
+		(pts
+			(xy 251.46 67.31) (xy 251.46 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd0f8240-2ec3-452d-a062-b1e46e4d7e32")
+	)
+	(wire
+		(pts
+			(xy 172.72 63.5) (xy 172.72 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe70da32-b44a-4edf-8e2a-58c8e39486b6")
+	)
+	(wire
+		(pts
+			(xy 193.04 143.51) (xy 193.04 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fff875e8-b3db-4095-ab76-31da265f8e38")
+	)
+	(label "WS2812_DIN"
+		(at 63.5 71.12 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "1368a898-ec5a-41ee-984c-5ff3f48bc446")
+	)
+	(label "LED_CHAIN_R2"
+		(at 381 149.86 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "22c685f0-b170-4f2e-b4ea-f3e940e4a72b")
+	)
+	(label "LED_DATA_11"
+		(at 312.42 81.28 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "258af3c5-64ca-4094-aa8d-806199a2f82b")
+	)
+	(label "LED_DATA_9"
+		(at 137.16 149.86 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "2d76e8b6-7487-4e9d-961a-6ea1c5c786d4")
+	)
+	(label "LED_DATA_12"
+		(at 256.54 81.28 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "3299aae7-7bcc-43ad-8ada-c7eff60fafbe")
+	)
+	(label "LED_DATA_1"
+		(at 312.42 218.44 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "42aa1f39-23b8-41d4-bc7f-75dd40a15be9")
+	)
+	(label "LED_CHAIN_R2"
+		(at 99.06 208.28 180)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify right)
+		)
+		(uuid "4548f400-d54d-4c62-ba2f-b9f06a295dbd")
+	)
+	(label "WS2812_TAIL"
+		(at 381 218.44 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "5337d84d-f0e9-42e3-9dba-64f40d9a7263")
+	)
+	(label "WS2812_TAIL"
+		(at 45.72 153.67 90)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "54994fde-83a8-4545-9190-5aebb1892e8c")
+	)
+	(label "LED_DATA_7"
+		(at 256.54 149.86 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "7a2f0eca-aedb-4779-90a5-dfc503313442")
+	)
+	(label "LED_DATA_6"
+		(at 312.42 149.86 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "7ae9d7b5-d617-4461-93fd-fca15b75e311")
+	)
+	(label "LED_DATA_8"
+		(at 198.12 149.86 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "8dbe31e3-fc6a-41bf-ae34-029348fbed3f")
+	)
+	(label "LED_CHAIN_R1"
+		(at 99.06 139.7 180)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify right)
+		)
+		(uuid "919b2533-c4c4-42c7-9eea-870ea7bbfed1")
+	)
+	(label "LED_DATA_14"
+		(at 137.16 81.28 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "952ace62-5872-43b6-a6b3-3e8981eeb00b")
+	)
+	(label "LED_DATA_3"
+		(at 198.12 218.44 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "96c9cc00-4968-4a18-a8a3-9dfead96c19d")
+	)
+	(label "LED_DATA_2"
+		(at 256.54 218.44 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "ba02d433-7b7c-4ec6-b669-b35bfca9924e")
+	)
+	(label "LED_DATA_13"
+		(at 198.12 81.28 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "e43ee763-83fe-442f-b079-746058f35591")
+	)
+	(label "LED_CHAIN_R1"
+		(at 381 81.28 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "e956c0f1-bc12-41f2-bf66-0497891a4ae0")
+	)
+	(label "LED_DATA_4"
+		(at 137.16 218.44 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "eb1c1d9e-ea3b-4a64-be83-90fa89503b30")
+	)
+	(global_label "+3V3"
+		(shape bidirectional)
+		(at 66.04 53.34 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left)
+		)
+		(uuid "64c807d9-6083-4697-bf3f-a80eec9aad62")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 66.04 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 114.3 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0b8abf08-69f2-4a16-94b4-9faf0408e4b8")
+		(property "Reference" "#PWR004"
+			(at 114.3 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 114.3 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 114.3 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07bd7e51-c01b-4d31-bb2e-d0ae9045c3ae")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#PWR004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 172.72 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c6163ce-0071-4706-8442-19f868fccb64")
+		(property "Reference" "D4"
+			(at 167.64 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 165.1 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v9"
+			(at 172.72 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 172.72 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 172.72 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 172.72 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8e6accee-65f3-4114-b869-1ed7d8eeb8bf")
+		)
+		(pin "4"
+			(uuid "371a8cbc-f2b0-4df3-b295-6857d1649540")
+		)
+		(pin "3"
+			(uuid "d9839c7d-aea1-4b8d-810e-dd9db9fa73db")
+		)
+		(pin "1"
+			(uuid "5af439ec-3e6c-4e0e-85a0-9a7385d66dbd")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 193.04 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0f00a7b9-19bb-461c-9672-c32f0e03d4c5")
+		(property "Reference" "C9"
+			(at 196.34 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 196.34 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C_v2"
+			(at 193.04 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 193.04 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 193.04 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 193.04 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "94531bd5-8f7d-4efc-9b7c-ead54f16f379")
+		)
+		(pin "2"
+			(uuid "72e2af58-07f4-4719-a28b-4cc28e8afad0")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 251.46 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "111e7277-1999-48ce-b59b-373ee3b972de")
+		(property "Reference" "C8"
+			(at 254.76 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 254.76 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C_v2"
+			(at 251.46 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 251.46 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 251.46 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 251.46 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "698ddb2d-66e2-4039-88c4-e4d0dd718f46")
+		)
+		(pin "2"
+			(uuid "0eaebce7-735e-4de6-9ec9-3403a7abe40f")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 347.98 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1196ed3a-d90e-4365-880b-153941a19d09")
+		(property "Reference" "D1"
+			(at 342.9 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 340.36 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528"
+			(at 347.98 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 347.98 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 347.98 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 347.98 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 347.98 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0394cc2e-71d4-4cb9-891c-c658c4b191cd")
+		)
+		(pin "4"
+			(uuid "d21825f6-bff2-4853-a4bc-b0cffd3cb34b")
+		)
+		(pin "3"
+			(uuid "b6cfed65-9bcc-43ac-888c-36bb45258f6d")
+		)
+		(pin "1"
+			(uuid "46ab07b3-855d-4397-88e8-da9aa37d392c")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 309.88 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "11aa6faf-ef2c-4000-9d40-4f78211bc674")
+		(property "Reference" "C12"
+			(at 313.18 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 313.18 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 309.88 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 309.88 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 309.88 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 309.88 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dda6fee1-2951-4d84-bfe3-b377649343da")
+		)
+		(pin "2"
+			(uuid "eecd91ae-349e-4e14-a375-f260b6d18a52")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 309.88 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ba5d6cc-cd72-4cfc-ad35-8b7c287060c6")
+		(property "Reference" "C2"
+			(at 313.18 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 313.18 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 309.88 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 309.88 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 309.88 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 309.88 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9ecb4311-83bd-4302-91f1-a010737c3c15")
+		)
+		(pin "2"
+			(uuid "525cbb4c-7566-44ed-b970-d6950dd8b91e")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 289.56 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "219dd50e-42eb-4ba9-a0d6-f3b56d334a5f")
+		(property "Reference" "D2"
+			(at 284.48 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 281.94 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v7"
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 289.56 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "718c1a37-fb28-484f-81da-8db87910caa6")
+		)
+		(pin "4"
+			(uuid "8f7df619-431c-4ce5-9c90-5965bd51cd8e")
+		)
+		(pin "3"
+			(uuid "1ba00d55-1290-4cb4-8cc0-fbb4e6e1b0db")
+		)
+		(pin "1"
+			(uuid "e76972c6-5630-463c-8b83-891db40ff0ee")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 193.04 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2b824965-2153-404c-ab8d-d00122815a80")
+		(property "Reference" "C4"
+			(at 196.34 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 196.34 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 193.04 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 193.04 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 193.04 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 193.04 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4ae0f4b0-6bd0-4249-bb4d-eb1715fb24c9")
+		)
+		(pin "2"
+			(uuid "fb02c44b-461d-4b3e-aedc-8706ffdfbf63")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 134.62 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "30b46fd4-5d0e-4120-9511-7d4fadde2428")
+		(property "Reference" "C10"
+			(at 137.92 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 137.92 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C_v2"
+			(at 134.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 134.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 134.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 134.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "895551ad-839f-449f-9298-fdc467b6a4cb")
+		)
+		(pin "2"
+			(uuid "8b8997e6-2557-4906-a24e-6a5434e8255b")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 251.46 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "385a8dc1-f936-46af-94be-be010c0e5af2")
+		(property "Reference" "C3"
+			(at 254.76 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 254.76 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 251.46 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f9b2e818-7774-4d5a-a2d9-1a039ad4d31a")
+		)
+		(pin "2"
+			(uuid "8471821e-f591-41f8-a1be-c8a06f633077")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 172.72 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3e7a674e-530f-4cb7-8f3f-d1358f1178bb")
+		(property "Reference" "D14"
+			(at 167.64 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 165.1 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v5"
+			(at 172.72 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 172.72 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 172.72 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 172.72 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c619a375-11b2-4254-8e8a-a3c7a7d3235a")
+		)
+		(pin "4"
+			(uuid "53e9d336-68c2-49d9-abe9-204a6530f454")
+		)
+		(pin "3"
+			(uuid "803d7f3a-0c69-447b-9a4b-a653f9a3ed65")
+		)
+		(pin "1"
+			(uuid "7448c2b5-66ec-46e4-a1db-82657828692e")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 172.72 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "46f2afb1-2da1-49ee-8e6b-c4aef329064b")
+		(property "Reference" "D9"
+			(at 167.64 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 165.1 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v14"
+			(at 172.72 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 172.72 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 172.72 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 172.72 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "72f2aa4e-fcf1-46b9-9063-2e909423a947")
+		)
+		(pin "4"
+			(uuid "7f8e7ed8-331b-4b8c-872f-de28b7f7316c")
+		)
+		(pin "3"
+			(uuid "a4748258-bf15-48e4-b558-7c53cebe1c6b")
+		)
+		(pin "1"
+			(uuid "469d0629-fa4b-4dd6-b78c-51a8a9b1846d")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 114.3 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "55e2d882-72b4-442d-91c3-13364918e51d")
+		(property "Reference" "D5"
+			(at 109.22 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 106.68 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v10"
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "cd318537-ac6e-4a48-8e97-7b0154236a7c")
+		)
+		(pin "4"
+			(uuid "ababfd55-a4d2-4fd3-90e5-81e71097fdef")
+		)
+		(pin "3"
+			(uuid "1c72e154-d775-4221-b6c7-d94d4959f045")
+		)
+		(pin "1"
+			(uuid "f685a28d-f4a3-4925-8664-308d7b7f58d6")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:GH1.25-3P_SHIELD")
+		(at 35.56 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5960bfc5-6e60-4665-9882-a879b2317333")
+		(property "Reference" "P1"
+			(at 30.48 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BM03B-GHS-TBT(LF)(SN)"
+			(at 30.48 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:GH1_25_3P_SMT"
+			(at 35.56 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "3-Pin 1.25mm Wafer Input"
+			(at 35.56 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BM03B-GHS-TBT(LF)(SN)"
+			(at 35.56 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "GH1.25-3P"
+			(at 35.56 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "20b01d81-c9a9-41d7-9647-d1a8a2774f71")
+		)
+		(pin "2"
+			(uuid "232c6930-3aed-4551-8adf-d8b57b4773aa")
+		)
+		(pin "1"
+			(uuid "b6f5a038-3f31-4fe8-98fe-f1212048bbb1")
+		)
+		(pin "4"
+			(uuid "d20a0945-0044-4910-ad85-13a06ae68c71")
+		)
+		(pin "5"
+			(uuid "a8c8c6b0-f40e-43a6-9da9-f184c5331b86")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "P1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 289.56 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ab8642c-1162-4a5d-a2e0-177c38cc1481")
+		(property "Reference" "D7"
+			(at 284.48 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 281.94 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v12"
+			(at 289.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 289.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 289.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 289.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "cac3f25a-390f-4284-ad90-6b10fa0e386a")
+		)
+		(pin "4"
+			(uuid "46022374-ce9e-45e3-be87-2a4049b5a7ab")
+		)
+		(pin "3"
+			(uuid "5fff12fa-6160-490b-9500-1d1bbdd44b9e")
+		)
+		(pin "1"
+			(uuid "891f8b07-405f-411b-a5cd-4434bcb039a1")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 45.72 171.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "662e0ce2-dae7-47c7-bcf1-f14261a04841")
+		(property "Reference" "#PWR008"
+			(at 45.72 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 45.72 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d63c5339-f3f7-417d-96e4-1244b602ec64")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#PWR008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 368.3 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6f38ec67-81d4-44b8-92f1-3dd74ea6ca42")
+		(property "Reference" "C1"
+			(at 371.6 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 371.6 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 368.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 368.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 368.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 368.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 368.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d0704a60-705b-4841-8844-9c002f635abe")
+		)
+		(pin "2"
+			(uuid "309e6a51-173b-4ead-a3a1-835f4731dc43")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 368.3 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "71b30174-e0df-49c0-92c2-183f89f89a62")
+		(property "Reference" "C11"
+			(at 371.6 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 371.6 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 368.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 368.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 368.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 368.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 368.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "79f8b724-e718-405e-b108-c54e1c4c6f06")
+		)
+		(pin "2"
+			(uuid "8e8d3ee0-8a45-4b8c-9372-1e9a25021efb")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 162.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7256e64a-50eb-4a9a-b9bd-ebf7efa440c1")
+		(property "Reference" "#PWR005"
+			(at 144.78 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 144.78 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "faa749f9-4f98-4f41-8c45-3655c0b73811")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#PWR005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 347.98 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7730399a-92d2-4f42-861f-bb0feb50034c")
+		(property "Reference" "D11"
+			(at 342.9 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 340.36 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v3"
+			(at 347.98 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 347.98 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 347.98 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 347.98 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 347.98 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "422d30b6-cb1c-412b-87b0-41bbd570372b")
+		)
+		(pin "4"
+			(uuid "f2ff1888-7db8-4a3f-843c-0f0a808ffbbc")
+		)
+		(pin "3"
+			(uuid "1da27d77-7b4f-4a51-abd7-7ebbb6d9368a")
+		)
+		(pin "1"
+			(uuid "bdfa19ed-5d3f-4dae-967f-613367fc2e60")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 347.98 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "79738a29-565d-433e-9133-6c3b8065d70c")
+		(property "Reference" "D6"
+			(at 342.9 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 340.36 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v11"
+			(at 347.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 347.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 347.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 347.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 347.98 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "857fd67e-1fc4-4d0f-b54b-773c010cf746")
+		)
+		(pin "4"
+			(uuid "56c145ee-cd09-4a80-bccd-b61b2b9820fc")
+		)
+		(pin "3"
+			(uuid "7b0477e1-0059-43ea-8a2c-3e9db6060564")
+		)
+		(pin "1"
+			(uuid "2a6f1218-fd77-46ff-b2dc-66eaa7149fdd")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 114.3 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b14510a-85ec-454f-9681-3682ed57820c")
+		(property "Reference" "#PWR006"
+			(at 114.3 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 114.3 184.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 114.3 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8b25e3a5-bf04-4fb1-895c-e6d564406bff")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#PWR006")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 231.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8013f816-65a0-4220-9a44-d14d3afadb9f")
+		(property "Reference" "#PWR007"
+			(at 144.78 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 144.78 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c3699bc-68c3-4752-b48d-02bd5c900be7")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#PWR007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 231.14 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "88c910e1-b91f-4791-9bd1-5c9a95bf5e28")
+		(property "Reference" "D8"
+			(at 226.06 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 223.52 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v13"
+			(at 231.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 231.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 231.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 231.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f1e10ce8-7181-4de9-b1b5-fc5913b5563b")
+		)
+		(pin "4"
+			(uuid "9a7224f1-f7b3-4225-b6a9-8c3a81bad8b8")
+		)
+		(pin "3"
+			(uuid "b98e400e-c691-48d5-b594-9dc902017171")
+		)
+		(pin "1"
+			(uuid "c174e4b7-f860-4fe4-9935-bc751a2e1086")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 231.14 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "88cb6c18-4f28-4d49-b72e-e7b7b21ea4f7")
+		(property "Reference" "D13"
+			(at 226.06 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 223.52 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v5"
+			(at 231.14 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 231.14 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 231.14 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 231.14 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "79b7d98e-2769-4e2f-a1ca-5a7cfa5a8d2e")
+		)
+		(pin "4"
+			(uuid "e0a1744f-d624-40c0-ab97-c9cd96720e0f")
+		)
+		(pin "3"
+			(uuid "78c08f99-93eb-4ee7-914d-892b8c0ed2df")
+		)
+		(pin "1"
+			(uuid "9bc91b6b-e54a-4057-a86a-7535361326dd")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 114.3 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d6711ff-5fcb-417e-b5ac-db1414a63988")
+		(property "Reference" "D10"
+			(at 109.22 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 106.68 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v2"
+			(at 114.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 114.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 114.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 114.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "6b99b866-ea42-40df-bed8-7cc013aebf85")
+		)
+		(pin "4"
+			(uuid "60eb2c36-9801-4eb3-a310-56f3dad1d20e")
+		)
+		(pin "3"
+			(uuid "2b5fe767-7baf-4e6c-9e31-cb3625ef56a1")
+		)
+		(pin "1"
+			(uuid "403e020a-4a3b-45d7-b685-70786c69969f")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "907e2a8b-f3a9-48d0-8f3d-f06c52617f1d")
+		(property "Reference" "#PWR002"
+			(at 144.78 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 144.78 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4c04c750-e0cc-4177-b348-caf0d6cf1e05")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 160.02 93.98 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ae128952-89d9-48d3-8de3-5c38df3747b7")
+		(property "Reference" "#FLG003"
+			(at 160.02 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 160.02 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8aaf277f-e853-44f7-af75-e961cadcf2e1")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#FLG003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 368.3 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "afb4dd2e-e7c7-404e-a65c-cbeda0f968c9")
+		(property "Reference" "C6"
+			(at 371.6 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 371.6 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C_v2"
+			(at 368.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 368.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 368.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 368.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 368.3 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2476ec57-3c96-438a-b83d-bf152a7b4ce9")
+		)
+		(pin "2"
+			(uuid "3e7ca9dc-a392-4733-aa36-61b4953e7246")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 114.3 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b6eb7411-54d6-4100-bc48-617287460aae")
+		(property "Reference" "D15"
+			(at 109.22 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 106.68 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v6"
+			(at 114.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 114.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 114.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 114.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "4e4b4c0d-1f90-4e95-9a39-5d7ff554a8dd")
+		)
+		(pin "4"
+			(uuid "7173e221-37e8-4dd2-810f-2495eecea3b4")
+		)
+		(pin "3"
+			(uuid "269cf208-108c-4fa8-87d1-87d4edf33b31")
+		)
+		(pin "1"
+			(uuid "aff27c2a-02a8-41f0-b007-ca2b6dea5da1")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 193.04 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c3dd7d62-f978-4ea9-a07e-999d539122f4")
+		(property "Reference" "C14"
+			(at 196.34 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 196.34 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 193.04 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 193.04 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 193.04 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 193.04 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "85a6be7d-4707-441f-a599-8a570de3c8fe")
+		)
+		(pin "2"
+			(uuid "3503d39c-7c43-4012-b18d-ba6b18548809")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 309.88 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c8efe2ec-1cae-4ad0-80e0-8441d59836fa")
+		(property "Reference" "C7"
+			(at 313.18 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 313.18 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C_v2"
+			(at 309.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 309.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 309.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 309.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "baa96a00-3fbc-4468-a24d-18e5fa34e1bd")
+		)
+		(pin "2"
+			(uuid "00500518-2021-4331-a6d0-9dff0d2c823a")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 251.46 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c9dd5d84-3cc1-46d2-9676-f7d57d585dde")
+		(property "Reference" "C13"
+			(at 254.76 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 254.76 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 251.46 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 251.46 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 251.46 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 251.46 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "edb0029a-4199-4630-857e-4dc064ed143d")
+		)
+		(pin "2"
+			(uuid "4c3437a6-9f19-4fe6-8d43-e10a5318641d")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 45.72 162.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d0b3cfee-4f8a-48f2-8a22-bf752bc6f61a")
+		(property "Reference" "R1"
+			(at 49.02 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "510R"
+			(at 49.02 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_R"
+			(at 45.72 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "510R 1% Tail Pulldown"
+			(at 45.72 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07510RL"
+			(at 45.72 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 45.72 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5c720324-2bf2-4bba-98a7-4118bad4390e")
+		)
+		(pin "2"
+			(uuid "59b0a7c8-bf9e-4531-9450-1701fd385cab")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 231.14 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d5c50326-5813-4530-b586-8df5baffac4f")
+		(property "Reference" "D3"
+			(at 226.06 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 223.52 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v8"
+			(at 231.14 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 231.14 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 231.14 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 231.14 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "514cdf83-fddf-4b12-b25c-632c466e2d63")
+		)
+		(pin "4"
+			(uuid "a745a5f9-5cb3-4e5a-b7f0-f2c153e90f6a")
+		)
+		(pin "3"
+			(uuid "b6afdecf-ca84-4673-8fdd-af152f2d6b4e")
+		)
+		(pin "1"
+			(uuid "c5a9b7d6-d293-4b4f-bafa-15c09c24e6bd")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 134.62 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e03f3ca8-ffad-49d1-8f1d-40378dff6b75")
+		(property "Reference" "C5"
+			(at 137.92 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 137.92 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 134.62 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 134.62 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 134.62 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 134.62 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "285e2549-4d70-4613-a22c-5d262b58f6b6")
+		)
+		(pin "2"
+			(uuid "734f6673-db69-4b69-acc8-4b666a9cb513")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 134.62 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e8984e56-18c8-4be4-b421-7465b93a9b31")
+		(property "Reference" "C15"
+			(at 137.92 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 137.92 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:0402_C"
+			(at 134.62 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 16V X7R Decoupling"
+			(at 134.62 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 134.62 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 134.62 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a754bd20-d718-4f30-8dfa-325024cfd273")
+		)
+		(pin "2"
+			(uuid "0cd92e33-5dfd-4f33-9377-1e40ebc4e0cf")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 73.66 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f517dd0c-bd91-447c-bed7-7f949ba7e6d7")
+		(property "Reference" "#FLG001"
+			(at 73.66 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 73.66 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 73.66 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 73.66 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "34ed9766-8562-491f-af35-858c7cdfbb80")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "#FLG001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Local:XL-3528RGBW-WS2812B")
+		(at 289.56 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f5e56645-c79d-4ddf-b4e0-83db54ceb824")
+		(property "Reference" "D12"
+			(at 284.48 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "XL-3528RGBW-WS2812B"
+			(at 281.94 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Local:LED_3528_v4"
+			(at 289.56 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Addressable RGBW LED"
+			(at 289.56 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-3528RGBW-WS2812B"
+			(at 289.56 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "SMD-3528"
+			(at 289.56 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "4c99520d-f8ba-4832-b32b-953d68e337cd")
+		)
+		(pin "4"
+			(uuid "f0dc96b3-25d2-408c-b0a9-00604934df0b")
+		)
+		(pin "3"
+			(uuid "2c07e32f-d496-4629-9fd1-483d69a16cbc")
+		)
+		(pin "1"
+			(uuid "b8cdd7e4-7c85-4968-8f0c-1030c3e85e98")
+		)
+		(instances
+			(project "01_LED_Board_V01"
+				(path "/bea35bba-3891-4d0a-804c-bd43dd4599e6"
+					(reference "D12")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

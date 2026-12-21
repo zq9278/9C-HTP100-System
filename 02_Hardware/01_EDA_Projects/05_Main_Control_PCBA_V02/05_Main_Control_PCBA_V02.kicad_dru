@@ -1,0 +1,26 @@
+(version 1)
+
+# JLCPCB 4-Layer Calibrated Design Rules (per pcb-design-skill / references/design-rules.md)
+(rule "JLC4L track width floor"
+  (constraint track_width (min 0.100mm)))
+
+(rule "JLC4L clearance floor"
+  (constraint clearance (min 0.085mm)))
+
+(rule "JLC4L via diameter floor"
+  (constraint via_diameter (min 0.400mm)))
+
+(rule "JLC4L drill floor"
+  (constraint hole_size (min 0.200mm)))
+
+(rule "JLC4L annular ring floor"
+  (constraint annular_width (min 0.090mm)))
+
+(rule "JLC4L hole to hole"
+  (constraint hole_to_hole (min 0.180mm)))
+
+(rule "JLC4L hole clearance"
+  (constraint hole_clearance (min 0.090mm)))
+
+(rule "JLC4L copper to board edge"
+  (constraint edge_clearance (min 0.150mm)))

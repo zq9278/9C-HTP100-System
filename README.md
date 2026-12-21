@@ -9,7 +9,7 @@ All folder names use ASCII English without spaces to ensure full compatibility w
 | :--- | :--- | :--- |
 | `00_Project_Mgmt` | *(flat)* | Schedule (WBS), meeting minutes, kickoff decks, project contacts / 项目计划、会议纪要、沟通记录 |
 | `01_Design_Dev` | `Design_Changes_ECN` | **DHF 设计开发文档**<br>PRD/SRS/HRS、架构与通信协议、ISO 14971/FMEA、验证确认(V&V)、评审与设计变更单 (`Design_Changes_ECN`) |
-| `02_Hardware` | `01_EDA_Projects`<br>`02_Outputs_BOM`<br>`03_Test_Debug` | **硬件工程**<br>8 块板卡 KiCad 10 工程 (`01_EDA_Projects`)、各板卡 Gerber/钻孔/坐标/BOM/PDF/实物图 (`02_Outputs_BOM`)、调测日志 (`03_Test_Debug`) |
+| `02_Hardware` | `01_EDA_Projects`<br>`02_Outputs_BOM`<br>`03_Test_Debug` | **硬件工程**<br>8 块板卡完整 KiCad 10 工程（含原理图 `.kicad_sch`、本地符号/封装库 `local.kicad_sym`/`footprints.pretty` 与网络关联 PCB 走线 `.kicad_pcb`，`01_EDA_Projects`）、各板卡原始 Gerber/钻孔/坐标/BOM/PDF/实物图 (`02_Outputs_BOM`)、调测日志 (`03_Test_Debug`) |
 | `03_Software` | `9C-HTP100-System`<br>`01_Firmware`<br>`02_Host_Tools`<br>`03_Releases` | **软件与固件**<br>主机/屏幕/协议/烧录与调参工具联合工程 (`9C-HTP100-System`)、独立固件与工具扩展目录、正式发布包(hex/bin/elf + Release Notes) |
 | `04_Mechanical` | `01_3D_Models`<br>`02_2D_Drawings`<br>`03_Harness_Label` | **结构与外观 (3D/2D)**<br>STEP/IGS/整机与PCBA装配体、DWG/DXF/板框限高图、线束/接插件/面板丝印与标签 |
 | `05_Vendor_Modules` | `01_Datasheets`<br>`02_Modules_SDK`<br>`03_Certificates` | **供应商与模块资料**<br>器件规格书/参考手册/勘误表、外购模块(电源/屏/传感器/无线)与原厂SDK、关键件安规认证(UL/TUV/CQC/RoHS) |

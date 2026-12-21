@@ -2,27 +2,247 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "c26204f1-7073-4742-a303-b4fd233204bd")
-	(paper "A4")
+	(uuid "905dc255-7798-4cbf-aa34-dc541aa18061")
+	(paper "A3")
 	(title_block
 		(title "9C-HTP100 Screen PCBA (LVGL_STM32H7_V1_0)")
 		(date "2026-04-29")
 		(rev "V02")
 		(company "9C-HTP100 | Part No: 101004000188")
-		(comment 1 "Imported from Gerber/Drill manufacturing package")
-		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/02_Screen_PCBA_V02_101004000188")
+		(comment 1 "Reconstructed from Gerber copper connectivity, Drills, BOM & Pick-and-Place")
 	)
 	(lib_symbols)
-	(text "Project: 9C-HTP100 Screen PCBA (LVGL_STM32H7_V1_0)\nERP Part No: 101004000188  |  Rev: V02  |  Layers: 6L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/02_Screen_PCBA_V02_101004000188\nPDF Schematic/Drawing: 屏幕PCB_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+	(rectangle
+		(start 20.32 33.02)
+		(end 398.78 256.54)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 45 90 150 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "21ee0233-b1c6-4a20-a9c8-c0a34437656e")
+	)
+	(text "Hierarchical Functional Architecture (4 Sub-Sheets)"
 		(exclude_from_sim no)
-		(at 35.56 50.8 0)
+		(at 22.86 34.92 0)
 		(effects
 			(font
-				(size 2 2)
+				(size 1.78 1.78)
+				(bold yes)
 			)
 			(justify left top)
 		)
-		(uuid "8db07884-fb56-4017-9a28-3399f60ff3ad")
+		(uuid "39db59b0-aea3-4639-b131-a9ad683989fd")
+	)
+	(text "9C-HTP100 SCREEN PCBA (6-LAYER BGA HDI, 119 COMPONENTS, STM32H750XBH6 + W9825G6KH-6 256Mb SDRAM)\nPOWER TREE: +5V -> F1(500mA) -> D3(SMBJ5.0A) -> +5V_FUSED -> EA3036CQB CH2(+3V3, 3.32V) -> CH1(+1V8, 1.80V)\nREDRAWN PER Seahan1/kicad-agent: DIRECT-WIRED SUB-CIRCUITS | INLINE PWR_FLAGs | COMPLETE BOM MPN/PACKAGE | SOT-23 Q2/Q3 PINOUT FIXED"
+		(exclude_from_sim no)
+		(at 20.32 15.24 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+				(color 20 50 180 1)
+			)
+			(justify left top)
+		)
+		(uuid "a06b2551-fc24-4466-a382-2ba70dfc8365")
+	)
+	(text "Double-click any block to inspect direct-wired circuit schematics"
+		(exclude_from_sim no)
+		(at 22.86 38.22 0)
+		(effects
+			(font
+				(size 1.14 1.14)
+			)
+			(justify left top)
+		)
+		(uuid "f0ae5e24-bba5-4cf7-9a3e-5395dcbb9adc")
+	)
+	(sheet
+		(at 182.88 142.24)
+		(size 111.76 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3885f239-8234-4883-b36c-2fca3843b6d7")
+		(property "Sheetname" "04_LCD_Touch_IO"
+			(at 182.88 141.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_LCD_Touch_IO.kicad_sch"
+			(at 182.88 193.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "02_Screen_PCBA_V02"
+				(path "/905dc255-7798-4cbf-aa34-dc541aa18061"
+					(page "1")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 182.88 60.96)
+		(size 111.76 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "73db89b9-6108-41d5-9b62-6f18e5dcf8c7")
+		(property "Sheetname" "02_SDRAM_Flash"
+			(at 182.88 60.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_SDRAM_Flash.kicad_sch"
+			(at 182.88 112.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "02_Screen_PCBA_V02"
+				(path "/905dc255-7798-4cbf-aa34-dc541aa18061"
+					(page "1")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40.64 142.24)
+		(size 111.76 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8131fc50-f6bd-4796-a1f4-4ba640e1aba7")
+		(property "Sheetname" "03_Power_EA3036"
+			(at 40.64 141.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_Power_EA3036.kicad_sch"
+			(at 40.64 193.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "02_Screen_PCBA_V02"
+				(path "/905dc255-7798-4cbf-aa34-dc541aa18061"
+					(page "1")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40.64 60.96)
+		(size 111.76 50.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d0ac4e99-4be9-48bc-8cd0-f3c174434c3c")
+		(property "Sheetname" "01_MCU_STM32H750"
+			(at 40.64 60.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_MCU_STM32H750.kicad_sch"
+			(at 40.64 112.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "02_Screen_PCBA_V02"
+				(path "/905dc255-7798-4cbf-aa34-dc541aa18061"
+					(page "1")
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

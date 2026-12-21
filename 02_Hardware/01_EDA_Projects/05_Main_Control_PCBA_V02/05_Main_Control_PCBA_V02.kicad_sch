@@ -2,31 +2,298 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "575f1125-fbe4-4484-a573-454f2194f5c1")
-	(paper "A4")
+	(uuid "5911001a-5ab1-4e0c-81b3-90ffa189e628")
+	(paper "A3")
 	(title_block
 		(title "9C-HTP100 Main Control PCBA (SLK-01_V1_6)")
 		(date "2026-04-29")
 		(rev "V02")
 		(company "9C-HTP100 | Part No: 101004000370")
-		(comment 1 "Imported from Gerber/Drill manufacturing package")
-		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/05_Main_Control_PCBA_V02_101004000370")
+		(comment 1 "Reconstructed from Gerber copper connectivity, Drills, BOM & Pick-and-Place")
 	)
 	(lib_symbols)
-	(text "Project: 9C-HTP100 Main Control PCBA (SLK-01_V1_6)\nERP Part No: 101004000370  |  Rev: V02  |  Layers: 4L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/05_Main_Control_PCBA_V02_101004000370\nPDF Schematic/Drawing: 主控PCBA_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+	(rectangle
+		(start 20.32 33.02)
+		(end 396.24 256.54)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 45 90 150 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "852139f9-9248-4b9b-a902-66c285aaedec")
+	)
+	(text "Hierarchical Functional Architecture (5 Sub-Sheets)"
 		(exclude_from_sim no)
-		(at 35.56 50.8 0)
+		(at 22.86 34.92 0)
 		(effects
 			(font
-				(size 2 2)
+				(size 1.78 1.78)
+				(bold yes)
 			)
 			(justify left top)
 		)
-		(uuid "27aa635d-c6b3-4093-bc6e-74cfedc4babf")
+		(uuid "04b4f4b3-e907-46ad-b364-e0d9820195c2")
+	)
+	(text "Double-click any block to inspect direct-wired circuit schematics"
+		(exclude_from_sim no)
+		(at 22.86 38.22 0)
+		(effects
+			(font
+				(size 1.14 1.14)
+			)
+			(justify left top)
+		)
+		(uuid "36df8c37-f755-47d2-8660-3054d7433224")
+	)
+	(text "9C-HTP100 MAIN CONTROL PCBA (4-LAYER JLC04161H-7628, 171 COMPONENTS)\nPOWER TREE: VBUS(5V) + VBAT(3.7V) -> TPS2121 / BQ25895 / BQ27441 -> VSYS -> TPS61230(+5V) / TLV62569(+3V3) / TLV70233(AVDD_3V3)\nREDRAWN PER Seahan1/kicad-agent: DIRECT-WIRED SUB-CIRCUITS | INLINE PWR_FLAGs | COMPLETE BOM MPN/PACKAGE | 0 ERC/DRC/PARITY"
+		(exclude_from_sim no)
+		(at 20.32 12.7 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+				(color 20 50 180 1)
+			)
+			(justify left top)
+		)
+		(uuid "9290521d-f3cc-484b-a2ff-f0e07f99d3cb")
+	)
+	(sheet
+		(at 35.56 147.32)
+		(size 96.52 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "016a8c32-be1f-4004-b9b8-ab19942a2925")
+		(property "Sheetname" "04_Sensor_Heater"
+			(at 35.56 146.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_Sensor_Heater.kicad_sch"
+			(at 35.56 203.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "05_Main_Control_PCBA_V02"
+				(path "/5911001a-5ab1-4e0c-81b3-90ffa189e628"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 269.24 60.96)
+		(size 96.52 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1d80f661-1a46-456a-a83e-1b0c80d30265")
+		(property "Sheetname" "03_Motor_TMC5130"
+			(at 269.24 60.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_Motor_TMC5130.kicad_sch"
+			(at 269.24 117.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "05_Main_Control_PCBA_V02"
+				(path "/5911001a-5ab1-4e0c-81b3-90ffa189e628"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 35.56 60.96)
+		(size 96.52 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1e38dc8f-05d4-47b9-a330-31ba1105bc29")
+		(property "Sheetname" "01_Power_Charging"
+			(at 35.56 60.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_Power_Charging.kicad_sch"
+			(at 35.56 117.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "05_Main_Control_PCBA_V02"
+				(path "/5911001a-5ab1-4e0c-81b3-90ffa189e628"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 152.4 60.96)
+		(size 96.52 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3b65a25a-fd27-4de4-8a2f-0ff4e8d7bc62")
+		(property "Sheetname" "02_MCU_STM32G070"
+			(at 152.4 60.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_MCU_STM32G070.kicad_sch"
+			(at 152.4 117.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "05_Main_Control_PCBA_V02"
+				(path "/5911001a-5ab1-4e0c-81b3-90ffa189e628"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 152.4 147.32)
+		(size 96.52 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bf7915d0-cedd-42a6-bc69-78229b328f66")
+		(property "Sheetname" "05_Interfaces_Misc"
+			(at 152.4 146.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_Interfaces_Misc.kicad_sch"
+			(at 152.4 203.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "05_Main_Control_PCBA_V02"
+				(path "/5911001a-5ab1-4e0c-81b3-90ffa189e628"
+					(page "5")
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )

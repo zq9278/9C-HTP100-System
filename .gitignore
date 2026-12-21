@@ -13,8 +13,11 @@ Desktop.ini
 # EDA / CAD temporary & backup files
 __Previews/
 History/
+.history/
+*-backups/
 *.SchDocPreview
 *.PcbDocPreview
 *.bak
 *.lck
+*.fp-info-cache
 ~$*.SLD*
