@@ -1,0 +1,11 @@
+Output: Generates pick and place files
+Type  : Pick Place
+From  : Variant [[No Variations]] of Project [加热小板.PrjPcb]
+   Generated File[Pick Place for 加热小板.txt]
+   Generated File[Pick Place for 加热小板.csv]
+
+
+Files Generated   : 2
+Documents Printed : 0
+
+Finished Output Generation At 14:38:02 On 2026/4/3

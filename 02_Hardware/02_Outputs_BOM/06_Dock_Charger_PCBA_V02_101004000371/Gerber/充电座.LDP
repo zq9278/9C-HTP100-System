@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: D:\Project\SLK01\Hardware\充电坐\typec内缩\充电座.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=充电座-roundholes.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=充电座-slotholes.txt|DrillLayers=gtl,gbl

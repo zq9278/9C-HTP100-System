@@ -1,0 +1,21 @@
+Altium Designer Pick and Place Locations
+D:\Project\SLK01\Hardware\加热转接板\加热小板 -开孔改焊盘\Project Outputs for 加热小板\Pick Place for 加热小板.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       03/04/26
+Time:       14:38
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mil
+
+"Designator","Comment","Layer","Footprint","Center-X(mil)","Center-Y(mil)","Rotation","Description"
+"U1","YZ85915058P-04025-01","TopLayer","CONN-TH_YZ85915058P-04025-01","-199.607","-54.134","0","4P弹簧针"
+"U2","YZ85915058P-04025-01","TopLayer","CONN-TH_YZ85915058P-04025-01","199.606","-54.134","0","4P弹簧针"
+"D4","ESD9X5.0ST5G","TopLayer","SOD923","185.000","-160.000","0","Zener Diode"
+"D2","ESD9X5.0ST5G","TopLayer","SOD923","-240.000","-150.000","180","Zener Diode"
+"D1","ESD9X5.0ST5G","TopLayer","SOD923","-350.000","-150.000","180","Zener Diode"
+"D5","ESD9X5.0ST5G","TopLayer","SOD923","265.000","-160.827","0","Zener Diode"
+"D6","ESD9X5.0ST5G","TopLayer","SOD923","355.000","-160.827","0","Zener Diode"
+"D3","ESD9X5.0ST5G","TopLayer","SOD923","130.000","-155.000","270","Zener Diode"

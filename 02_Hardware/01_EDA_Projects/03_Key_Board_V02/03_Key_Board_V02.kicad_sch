@@ -1,0 +1,32 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "d0d01e6b-4f68-430e-88b1-370981e597d6")
+	(paper "A4")
+	(title_block
+		(title "9C-HTP100 Key Board (SLK-01_SW_V1_5)")
+		(date "2026-04-29")
+		(rev "V02")
+		(company "9C-HTP100 | Part No: 101004000190")
+		(comment 1 "Imported from Gerber/Drill manufacturing package")
+		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/03_Key_Board_V02_101004000190")
+	)
+	(lib_symbols)
+	(text "Project: 9C-HTP100 Key Board (SLK-01_SW_V1_5)\nERP Part No: 101004000190  |  Rev: V02  |  Layers: 2L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/03_Key_Board_V02_101004000190\nPDF Schematic/Drawing: 按键板PCB_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+		(exclude_from_sim no)
+		(at 35.56 50.8 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "1c16fa08-1027-466f-b29b-9c5a57256263")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

@@ -1,0 +1,15 @@
+Altium Designer Pick and Place Locations
+D:\Document\Work\九辰\输出文件\02-18\按键板PCBA\SLK-01_SW_V1_0\Project Outputs for SLK-01_SW_V1_0\Pick Place for SLK-01_SW_V1_5.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       21/03/25
+Time:       14:57
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mil
+
+"Designator","Comment","Layer","Footprint","Center-X(mil)","Center-Y(mil)","Rotation","Description"
+"S1","15F-8","TopLayer","15AD-8","-0.002","-309.853","180","Switch"
+"P1","S2B-PH-SM4-TB(LF)(SN)","BottomLayer","PH2.0_2P_SMT_弯","0.000","-197.835","180",""

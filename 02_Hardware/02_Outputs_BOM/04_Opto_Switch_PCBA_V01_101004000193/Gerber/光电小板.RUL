@@ -1,0 +1,6 @@
+DRC Rules Export File for PCB: D:\Project\SLK01\Hardware\光电小板\光电小板.PcbDoc
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0
+RuleKind=SolderMaskExpansion|RuleName=IsVia|Scope=Board|Minimum=1.00
+RuleKind=SolderMaskExpansion|RuleName=Not IsVia|Scope=Board|Minimum=1.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=6.00
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=6.00

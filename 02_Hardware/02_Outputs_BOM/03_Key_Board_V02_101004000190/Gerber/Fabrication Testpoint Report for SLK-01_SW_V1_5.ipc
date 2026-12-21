@@ -1,0 +1,28 @@
+C  Project Name : 
+C  Board Name : 
+C  Date : 2025/3/21
+C  Time : 14:56:57
+C  
+C  --------------- Layer Stackup --------------------
+C  
+C  Top Layer
+C  Bottom Layer
+C  
+C  --------------------------------------------------
+C  
+P  JOB
+P  UNITS CUST
+P  TITLE QjzA9DF.tmp
+P  NUM 1.0
+P  REV A
+P  VER IPC-D-356A
+P  IMAGE PRIMARY
+327GND              P1    -3         PA02X 001260Y-000846X0472Y1575R180 S0
+327GND              P1    -4         PA02X-001260Y-000846X0472Y1575R180 S0
+317GND              VIA   -     D0118PA00X 001260Y-000846X0000          S3
+317GND              VIA   -     D0118PA00X-001260Y-000846X0000          S3
+317SW1              S1    -1    D0197PA00X 002441Y-003099X0000          S0
+327SW1              P1    -2         PA02X 000394Y-003110X0472Y1378R180 S0
+317SW2              S1    -2    D0197PA00X-002441Y-003099X0000          S0
+327SW2              P1    -1         PA02X-000394Y-003110X0472Y1378R180 S0
+999

@@ -1,0 +1,32 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "87de9c60-9baa-4749-b86c-f95837cb1757")
+	(paper "A4")
+	(title_block
+		(title "9C-HTP100 Dock Charger PCBA")
+		(date "2026-04-29")
+		(rev "V02")
+		(company "9C-HTP100 | Part No: 101004000371")
+		(comment 1 "Imported from Gerber/Drill manufacturing package")
+		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/06_Dock_Charger_PCBA_V02_101004000371")
+	)
+	(lib_symbols)
+	(text "Project: 9C-HTP100 Dock Charger PCBA\nERP Part No: 101004000371  |  Rev: V02  |  Layers: 2L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/06_Dock_Charger_PCBA_V02_101004000371\nPDF Schematic/Drawing: 底座充电板PCBA_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+		(exclude_from_sim no)
+		(at 35.56 50.8 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "a87b5148-7e75-43f2-aa3d-e0301437951c")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

@@ -1,0 +1,6 @@
+DRC Rules Export File for PCB: D:\Document\Work\¾Å³½\Êä³öÎÄ¼þ\02-18\µÆ°åPCBA\SLK-01_LED_V1_0\SLK-01_LED_V1_0.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion_1|Scope=Board|Minimum=4.00
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=6.00
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=6.00
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

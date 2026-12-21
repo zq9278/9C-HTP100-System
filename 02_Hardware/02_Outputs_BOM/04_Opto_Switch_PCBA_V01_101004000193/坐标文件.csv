@@ -1,0 +1,17 @@
+Altium Designer Pick and Place Locations
+D:\Project\SLK01\Hardware\光电小板\Project Outputs for 光电小板\Pick Place for 光电小板.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       21/03/25
+Time:       15:26
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mil
+
+"Designator","Comment","Layer","Footprint","Center-X(mil)","Center-Y(mil)","Rotation","Description"
+"R1","150Ω","TopLayer","R0402","775.000","100.000","270",""
+"R2","0402WGF4701TCE","TopLayer","R0402","775.000","210.000","270","基础库"
+"P1","SM04B-GHS-TB(LF)(SN)","TopLayer","GH1.25-4P_立贴","184.990","140.192","0",""
+"D1","ITR20403","TopLayer","ITR20403","990.000","160.000","90",""

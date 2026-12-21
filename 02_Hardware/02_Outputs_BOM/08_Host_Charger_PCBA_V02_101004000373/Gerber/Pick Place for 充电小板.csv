@@ -1,0 +1,39 @@
+Altium Designer Pick and Place Locations
+D:\Project\SLK01\Hardware\≥‰µÁ–°∞Âpcb\≥‰µÁ–°∞Â-∏ƒ¬›÷˘∫∏≈Ã\Project Outputs for ≥‰µÁ–°∞Â\Pick Place for ≥‰µÁ–°∞Â.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       03/04/26
+Time:       14:11
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mil
+
+"Designator","Comment","Layer","Footprint","Center-X(mil)","Center-Y(mil)","Rotation","Description"
+"F1","BSMD1206-300-6V","TopLayer","1206(F)","284.997","335.004","90",""
+"*?","∫∏≈Ã","BottomLayer","0.8*1.8∫∏≈Ã","-55.000","-385.000","180",""
+"*?","∫∏≈Ã","BottomLayer","0.8*1.8∫∏≈Ã","125.000","-385.000","180",""
+"*?","∫∏≈Ã","BottomLayer","0.8*1.8∫∏≈Ã","-145.000","-385.000","180",""
+"*?","∫∏≈Ã","BottomLayer","0.8*1.8∫∏≈Ã","35.000","-385.000","180",""
+"D10","ESD9X5.0ST5G","TopLayer","SOD923","-160.000","425.000","90","Zener Diode"
+"D11","ESD9X5.0ST5G","TopLayer","SOD923","160.000","430.000","90","Zener Diode"
+"R10","NC","TopLayer","R0805","-275.000","305.000","90",""
+"U?","MC-118LD-H65","TopLayer","USB-C-TH_HANBO_MC-118LD-H65","0.000","300.001","180","16p ¡¢≤Â"
+"H1","HOLE","TopLayer","HOLE_2.6mm_MUL","393.701","-59.055","0",""
+"H2","HOLE","TopLayer","HOLE_2.6mm_MUL","-393.701","-59.055","0",""
+"U1","TPS2121RUXR","TopLayer","VQFN-HR12","215.000","25.000","90",""
+"P3","∂•’Î¥•µ„(∂∆Ω£©","TopLayer","∂•’Î¥•µ„∂∆Ω","-393.702","157.482","0",""
+"P2","∂•’Î¥•µ„(∂∆Ω£©","TopLayer","∂•’Î¥•µ„∂∆Ω","393.699","157.482","0",""
+"R7","5K","TopLayer","0402(R)","295.000","160.000","90","Semiconductor Resistor"
+"R6","51.1K","TopLayer","0402(R)","205.000","-95.000","90","Semiconductor Resistor"
+"R5","23.7K","TopLayer","0402(R)","260.000","159.685","270","Semiconductor Resistor"
+"R4","5K","TopLayer","0402(R)","225.000","160.000","90","Semiconductor Resistor"
+"R3","63.4K","TopLayer","0402(R)","190.000","160.000","270","Semiconductor Resistor"
+"R2","5.1k","TopLayer","0402(R)","95.000","150.000","270","Semiconductor Resistor"
+"R1","5.1k","TopLayer","0402(R)","15.000","430.315","90","Semiconductor Resistor"
+"D4","ESD9X5.0ST5G","TopLayer","SOD923","355.000","320.000","90","Zener Diode"
+"D3","ESD9X5.0ST5G","TopLayer","SOD923","50.000","150.000","270","Zener Diode"
+"D2","TPD2E001DRLR","TopLayer","SOT553","-9.997","160.000","90",""
+"D1","ESD9X5.0ST5G","TopLayer","SOD923","-25.000","430.000","90","Zener Diode"
+"C1","100nF","TopLayer","0402(C)","240.000","-95.000","90","Capacitor"

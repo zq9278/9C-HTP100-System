@@ -1,0 +1,32 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b6493a9b-7010-4e65-afb5-d69478d6b93e")
+	(paper "A4")
+	(title_block
+		(title "9C-HTP100 LED Board (SLK-01_LED_V1_0)")
+		(date "2026-04-29")
+		(rev "V01")
+		(company "9C-HTP100 | Part No: 101004000100")
+		(comment 1 "Imported from Gerber/Drill manufacturing package")
+		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/01_LED_Board_V01_101004000100")
+	)
+	(lib_symbols)
+	(text "Project: 9C-HTP100 LED Board (SLK-01_LED_V1_0)\nERP Part No: 101004000100  |  Rev: V01  |  Layers: 2L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/01_LED_Board_V01_101004000100\nPDF Schematic/Drawing: 灯板_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+		(exclude_from_sim no)
+		(at 35.56 50.8 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "58dcad37-d19f-4b07-a622-e555ceb5332e")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

@@ -1,0 +1,45 @@
+Altium Designer Pick and Place Locations
+D:\Document\Work\九辰\输出文件\02-18\灯板PCBA\SLK-01_LED_V1_0\Project Outputs for SLK-01_LED_V1_0\Pick Place for SLK-01_LED_V1_0.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       21/03/25
+Time:       15:08
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mil
+
+"Designator","Comment","Layer","Footprint","Center-X(mil)","Center-Y(mil)","Rotation","Description"
+"D15","XL-3528RGBW-WS2812B","TopLayer","LED_3528","1019.966","1457.644","90",""
+"C15","Cap","TopLayer","0402(C)","990.158","1338.583","270","Capacitor"
+"R1","Res Semi","TopLayer","0402(R)","-1027.559","1559.055","180","Semiconductor Resistor"
+"P1","BM03B-GHS-TBT(LF)(SN)","BottomLayer","GH1.25-3P-立贴","-0.010","-78.932","0",""
+"D14","XL-3528RGBW-WS2812B","TopLayer","LED_3528","1019.658","1131.719","90",""
+"D13","XL-3528RGBW-WS2812B","TopLayer","LED_3528","1033.465","805.118","90",""
+"D12","XL-3528RGBW-WS2812B","TopLayer","LED_3528","930.732","490.812","70",""
+"D11","XL-3528RGBW-WS2812B","TopLayer","LED_3528","792.522","195.899","60",""
+"D10","XL-3528RGBW-WS2812B","TopLayer","LED_3528","589.899","-57.948","45",""
+"D9","XL-3528RGBW-WS2812B","TopLayer","LED_3528","313.594","-227.714","20",""
+"D8","XL-3528RGBW-WS2812B","TopLayer","LED_3528","0.000","-283.889","0",""
+"D7","XL-3528RGBW-WS2812B","TopLayer","LED_3528","-313.594","-227.714","340",""
+"D6","XL-3528RGBW-WS2812B","TopLayer","LED_3528","-589.899","-57.948","320",""
+"D5","XL-3528RGBW-WS2812B","TopLayer","LED_3528","-792.522","195.899","305",""
+"D4","XL-3528RGBW-WS2812B","TopLayer","LED_3528","-930.732","490.812","290",""
+"D3","XL-3528RGBW-WS2812B","TopLayer","LED_3528","-1031.496","805.118","270",""
+"D2","XL-3528RGBW-WS2812B","TopLayer","LED_3528","-1019.658","1131.719","270",""
+"D1","XL-3528RGBW-WS2812B","TopLayer","LED_3528","-1019.966","1457.644","270",""
+"C14","Cap","TopLayer","0402(C)","990.158","1013.779","270","Capacitor"
+"C13","Cap","TopLayer","0402(C)","1001.968","685.039","270","Capacitor"
+"C12","Cap","TopLayer","0402(C)","860.236","389.764","250","Capacitor"
+"C11","Cap","TopLayer","0402(C)","706.693","108.268","240","Capacitor"
+"C10","Cap","TopLayer","0402(C)","484.252","-122.047","225","Capacitor"
+"C9","Cap","TopLayer","0402(C)","194.882","-240.158","200","Capacitor"
+"C8","Cap","TopLayer","0402(C)","-122.047","-253.937","180","Capacitor"
+"C7","Cap","TopLayer","0402(C)","-425.197","-157.480","160","Capacitor"
+"C6","Cap","TopLayer","0402(C)","-670.591","44.149","140","Capacitor"
+"C5","Cap","TopLayer","0402(C)","-840.031","315.338","125","Capacitor"
+"C4","Cap","TopLayer","0402(C)","-944.882","614.173","110","Capacitor"
+"C3","Cap","TopLayer","0402(C)","-996.063","927.165","90","Capacitor"
+"C2","Cap","TopLayer","0402(C)","-990.158","1255.906","90","Capacitor"
+"C1","Cap","TopLayer","0402(C)","-942.913","1523.622","90","Capacitor"

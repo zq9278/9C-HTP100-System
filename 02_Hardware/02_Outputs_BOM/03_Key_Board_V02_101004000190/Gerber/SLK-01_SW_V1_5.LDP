@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: D:\Document\Work\九辰\输出文件\02-18\按键板PCBA\SLK-01_SW_V1_0\SLK-01_SW_V1_5.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=slk-01_sw_v1_5-roundholes.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=slk-01_sw_v1_5-slotholes.txt|DrillLayers=gtl,gbl

@@ -1,0 +1,32 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "575f1125-fbe4-4484-a573-454f2194f5c1")
+	(paper "A4")
+	(title_block
+		(title "9C-HTP100 Main Control PCBA (SLK-01_V1_6)")
+		(date "2026-04-29")
+		(rev "V02")
+		(company "9C-HTP100 | Part No: 101004000370")
+		(comment 1 "Imported from Gerber/Drill manufacturing package")
+		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/05_Main_Control_PCBA_V02_101004000370")
+	)
+	(lib_symbols)
+	(text "Project: 9C-HTP100 Main Control PCBA (SLK-01_V1_6)\nERP Part No: 101004000370  |  Rev: V02  |  Layers: 4L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/05_Main_Control_PCBA_V02_101004000370\nPDF Schematic/Drawing: 主控PCBA_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+		(exclude_from_sim no)
+		(at 35.56 50.8 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "27aa635d-c6b3-4093-bc6e-74cfedc4babf")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

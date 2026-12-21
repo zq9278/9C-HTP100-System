@@ -1,0 +1,132 @@
+Altium Designer Pick and Place Locations
+E:\project\LVGL_STM32H7\Hardware\LVGL_STM32H7_V1_0\Project Outputs for LVGL_STM32H7_V1_0\Pick Place for LVGL_STM32H7_V1_0.txt
+
+========================================================================================================================
+File Design Information:
+
+Date:       22/04/25
+Time:       17:51
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mm
+
+Designator Comment               Layer       Footprint         Center-X(mm) Center-Y(mm) Rotation Description              Ref-X(mm) Ref-Y(mm) Pad-X(mm) Pad-Y(mm) 
+C59        Cap                   TopLayer    0201(C)           -6.0000      38.6000      180      Capacitor                -6.0000   38.6000   -5.7250   38.6000   
+U1         STM32H750XBH6         BottomLayer TFBGA_14X14X1.2   0.0000       37.0000      180      ""                       0.0000    37.0000   6.4000    43.4000   
+U3         EA3056QDR             BottomLayer QFN20_3x3         -15.5500     22.4000      180      ""                       -15.5500  22.4000   -14.1250  23.2000   
+Y1         TXM25M0004252DBCEO00T BottomLayer 2520              8.8500       37.9000      90       "Crystal Oscillator"     8.8500    37.9000   8.2000    37.0500   
+U2         W9825G6               BottomLayer TSOP-54P-0.8MM    2.1500       19.8000      0        ""                       2.1500    19.8000   -8.2500   25.5500   
+TP3        testpoint             TopLayer    TP                -0.2000      4.4000       90       ""                       -0.2000   4.4000    -0.2000   4.4000    
+TP2        testpoint             TopLayer    TEST-1.5mm        -13.8000     28.1500      90       ""                       -13.8000  28.1500   -13.8000  28.1500   
+TP1        testpoint             TopLayer    TEST-1.5mm        -18.2000     28.2000      0        ""                       -18.2000  28.2000   -18.2000  28.2000   
+R23        "Res Semi"            TopLayer    0402(R)           -12.6500     22.3000      90       "Semiconductor Resistor" -12.6500  22.3000   -12.6500  21.8000   
+R22        "Res Semi"            TopLayer    0402(R)           -12.6500     24.2000      90       "Semiconductor Resistor" -12.6500  24.2000   -12.6500  23.7000   
+R21        "Res Semi"            TopLayer    0402(R)           -18.5500     22.2500      90       "Semiconductor Resistor" -18.5500  22.2500   -18.5500  21.7500   
+R20        "Res Semi"            TopLayer    0402(R)           -12.6500     20.2500      90       "Semiconductor Resistor" -12.6500  20.2500   -12.6500  19.7500   
+R19        "Res Semi"            TopLayer    0402(R)           -18.5500     24.1500      90       "Semiconductor Resistor" -18.5500  24.1500   -18.5500  23.6500   
+R18        "Res Semi"            BottomLayer 0402(R)           18.7000      14.8000      180      "Semiconductor Resistor" 18.7000   14.8000   19.2000   14.8000   
+R17        "Res Semi"            BottomLayer 0402(R)           18.2000      16.2000      90       "Semiconductor Resistor" 18.2000   16.2000   18.2000   15.7000   
+R16        "Res Semi"            BottomLayer 0402(R)           14.9000      6.5000       90       "Semiconductor Resistor" 14.9000   6.5000    14.9000   6.0000    
+R15        "Res Semi"            BottomLayer 0402(R)           14.6500      16.2000      90       "Semiconductor Resistor" 14.6500   16.2000   14.6500   15.7000   
+R14        "Res Semi"            BottomLayer 0402(R)           15.1500      14.8000      180      "Semiconductor Resistor" 15.1500   14.8000   15.6500   14.8000   
+R13        "Res Semi"            TopLayer    0201(R)           0.8000       39.9000      90       "Semiconductor Resistor" 0.8000    39.9000   0.8000    39.6000   
+R12        "Res Semi"            TopLayer    0402(R)           -16.1500     17.3500      270      "Semiconductor Resistor" -16.1500  17.3500   -16.1500  17.8500   
+R11        "Res Semi"            TopLayer    0402(R)           -17.0500     17.3500      270      "Semiconductor Resistor" -17.0500  17.3500   -17.0500  17.8500   
+R10        "Res Semi"            BottomLayer 0402(R)           8.7000       34.2500      180      "Semiconductor Resistor" 8.7000    34.2500   9.2000    34.2500   
+R9         "Res Semi"            TopLayer    0201(R)           1.6000       39.9000      90       "Semiconductor Resistor" 1.6000    39.9000   1.6000    39.6000   
+R8         "Res Semi"            TopLayer    0402(R)           -11.9500     34.6500      180      "Semiconductor Resistor" -11.9500  34.6500   -11.4500  34.6500   
+R7         "Res Semi"            TopLayer    0402(R)           -11.9500     35.5500      180      "Semiconductor Resistor" -11.9500  35.5500   -11.4500  35.5500   
+R6         "Res Semi"            TopLayer    0402(R)           -10.4500     43.5000      180      "Semiconductor Resistor" -10.4500  43.5000   -9.9500   43.5000   
+R5         "Res Semi"            TopLayer    0402(R)           -10.4500     42.6000      180      "Semiconductor Resistor" -10.4500  42.6000   -9.9500   42.6000   
+R4         "Res Semi"            TopLayer    0402(R)           7.3000       31.6500      270      "Semiconductor Resistor" 7.3000    31.6500   7.3000    32.1500   
+R3         "Res Semi"            TopLayer    0402(R)           10.7000      31.6500      270      "Semiconductor Resistor" 10.7000   31.6500   10.7000   32.1500   
+R2         "Res Semi"            TopLayer    0402(R)           9.8000       31.6500      270      "Semiconductor Resistor" 9.8000    31.6500   9.8000    32.1500   
+R1         "Res Semi"            TopLayer    0805(R)           19.1500      5.8000       90       Resistor                 19.1500   5.8000    19.1500   4.8000    
+Q3         S8050                 BottomLayer SOT23             18.6498      12.4498      90       ""                       18.6500   12.4500   17.6998   13.5998   
+Q2         S8050                 BottomLayer SOT23             15.1498      12.4498      90       ""                       15.1500   12.4500   14.1998   13.5998   
+Q1         NMOS                  TopLayer    SOT23             -11.9998     32.2498      90       ""                       -12.0000  32.2500   -11.0498  33.3998   
+P4         WAFER-HY2.0-4PWB      BottomLayer HY2.0_4P_SMT_弯    0.0000       5.9500       0        ""                       0.0000    9.8000    -3.0000   9.8000    
+P3         FPC-05FB-6PH20        TopLayer    FPC_0.5MM_6P_上下接  -16.9000     13.4750      0        ""                       -16.9000  10.0000   -15.6500  15.1000   
+P2         FPC-05F-40PH20        TopLayer    FPC_0.5MM_40P_上下接 0.0000       27.9950      0        ""                       0.0000    24.5000   9.7500    29.6200   
+P1         "Header 4"            TopLayer    HDR1X4            -18.7500     35.6200      270      "Header, 4-Pin"          -18.7500  39.4300   -18.7500  39.4300   
+L2         FWP252012P-1R5ML      BottomLayer 252012            -12.0000     22.3500      90       ""                       -12.0000  22.3500   -12.0000  21.2200   
+L1         FWP252012P-1R5ML      BottomLayer 252012            -19.1500     22.4000      90       ""                       -19.1500  22.4000   -19.1500  21.2700   
+U4         W25Q64JVSSIQ          TopLayer    SOIC8_208mil      14.4501      35.4501      270      ""                       14.4500   35.4500   10.8251   37.3551   
+H4         HOLE                  TopLayer    HOLE_2.1mm_MUL    -19.0000     43.0000      0        ""                       -19.0000  43.0000   -18.0100  42.0100   
+H3         HOLE                  TopLayer    HOLE_2.1mm_MUL    19.0000      43.0000      0        ""                       19.0000   43.0000   19.9900   42.0100   
+H2         HOLE                  TopLayer    HOLE_2.1mm_MUL    -19.0000     2.0000       0        ""                       -19.0000  2.0000    -18.0100  1.0100    
+H1         HOLE                  TopLayer    HOLE_2.1mm_MUL    19.0000      2.0000       0        ""                       19.0000   2.0000    19.9900   1.0100    
+F1         BSMD0603-050-12V      BottomLayer 0603(R)           -7.9999      8.6000       180      ""                       -8.0000   8.6000    -7.1500   8.6000    
+D5         XL-1005UGC            TopLayer    0402(LED)         -12.6500     18.5000      90       ""                       -12.6500  18.5000   -12.6500  19.0250   
+D4         1N5819WS              BottomLayer SOD323            10.6000      10.2000      0        "Schottky Diode"         10.6000   10.2000   11.8500   10.2000   
+D3         SMBJ5.0A              BottomLayer SMB               -8.7000      4.1625       270      "Schottky Diode"         -8.7000   4.1500    -8.7000   1.9000    
+D2         XL-1005UGC            TopLayer    0402(LED)         -8.7000      43.5000      180      ""                       -8.7000   43.5000   -9.2250   43.5000   
+D1         XL-1005SURC           TopLayer    0402(LED)         -8.7000      42.6000      180      ""                       -8.7000   42.6000   -9.2250   42.6000   
+C69        Cap                   BottomLayer 0603(C)           -13.0000     25.1000      180      Capacitor                -13.0000  25.1000   -12.2000  25.1000   
+C68        Cap                   BottomLayer 0603(C)           -13.0000     26.5500      180      Capacitor                -13.0000  26.5500   -12.2000  26.5500   
+C67        Cap                   TopLayer    0402(C)           -13.5000     24.2000      270      Capacitor                -13.5000  24.2000   -13.5000  24.7000   
+C65        Cap                   BottomLayer 0402(C)           -15.9500     24.9000      0        Capacitor                -15.9500  24.9000   -16.4500  24.9000   
+C64        Cap                   TopLayer    0402(C)           -15.9500     21.5000      90       Capacitor                -15.9500  21.5000   -15.9500  21.0000   
+C63        Cap                   TopLayer    0402(C)           -15.1500     21.5000      90       Capacitor                -15.1500  21.5000   -15.1500  21.0000   
+C62        Cap                   BottomLayer 0402(C)           -15.9500     25.7000      0        Capacitor                -15.9500  25.7000   -16.4500  25.7000   
+C61        Cap                   TopLayer    0603(C)           -17.1000     21.4000      90       Capacitor                -17.1000  21.4000   -17.1000  20.6000   
+C60        Cap                   TopLayer    0603(C)           -14.0000     21.4000      90       Capacitor                -14.0000  21.4000   -14.0000  20.6000   
+C58        Cap                   BottomLayer 0603(C)           -18.5500     25.1000      0        Capacitor                -18.5500  25.1000   -19.3500  25.1000   
+C57        Cap                   BottomLayer 0603(C)           -18.5500     26.5500      0        Capacitor                -18.5500  26.5500   -19.3500  26.5500   
+C56        Cap                   TopLayer    0402(C)           -17.7000     24.1500      270      Capacitor                -17.7000  24.1500   -17.7000  24.6500   
+C55        Cap                   TopLayer    0201(C)           2.9250       34.6000      0        Capacitor                2.9250    34.6000   2.6500    34.6000   
+C54        Cap                   TopLayer    0201(C)           -2.9500      34.7500      180      Capacitor                -2.9500   34.7500   -2.6750   34.7500   
+C53        Cap                   TopLayer    0201(C)           -2.9250      35.4000      180      Capacitor                -2.9250   35.4000   -2.6500   35.4000   
+C52        Cap                   TopLayer    0201(C)           -2.9250      36.2000      180      Capacitor                -2.9250   36.2000   -2.6500   36.2000   
+C51        Cap                   TopLayer    0201(C)           2.9250       35.4000      0        Capacitor                2.9250    35.4000   2.6500    35.4000   
+C50        Cap                   TopLayer    0201(C)           -1.6000      34.0750      270      Capacitor                -1.6000   34.0750   -1.6000   34.3500   
+C49        Cap                   TopLayer    0201(C)           -2.4000      33.9750      270      Capacitor                -2.4000   33.9750   -2.4000   34.2500   
+C48        Cap                   TopLayer    0201(C)           -0.8000      34.0750      270      Capacitor                -0.8000   34.0750   -0.8000   34.3500   
+C47        Cap                   TopLayer    0201(C)           1.6000       34.0750      270      Capacitor                1.6000    34.0750   1.6000    34.3500   
+C46        Cap                   TopLayer    0201(C)           0.8000       34.0750      270      Capacitor                0.8000    34.0750   0.8000    34.3500   
+C45        Cap                   TopLayer    0201(C)           2.9250       36.2000      0        Capacitor                2.9250    36.2000   2.6500    36.2000   
+C44        Cap                   TopLayer    0201(C)           2.9000       39.2500      0        Capacitor                2.9000    39.2500   2.6250    39.2500   
+C43        Cap                   TopLayer    0201(C)           2.9250       38.6000      0        Capacitor                2.9250    38.6000   2.6500    38.6000   
+C42        Cap                   TopLayer    0201(C)           -1.6000      39.9250      90       Capacitor                -1.6000   39.9250   -1.6000   39.6500   
+C41        Cap                   TopLayer    0201(C)           2.4000       40.0500      90       Capacitor                2.4000    40.0500   2.4000    39.7750   
+C40        Cap                   TopLayer    0201(C)           0.0000       39.9250      90       Capacitor                0.0000    39.9250   0.0000    39.6500   
+C39        Cap                   TopLayer    0201(C)           -6.4000      33.2750      270      Capacitor                -6.4000   33.2750   -6.4000   33.5500   
+C38        Cap                   TopLayer    0201(C)           -2.9250      37.0000      180      Capacitor                -2.9250   37.0000   -2.6500   37.0000   
+C37        Cap                   TopLayer    0201(C)           -2.9250      37.8000      180      Capacitor                -2.9250   37.8000   -2.6500   37.8000   
+C36        Cap                   TopLayer    0201(C)           -2.9250      38.6000      180      Capacitor                -2.9250   38.6000   -2.6500   38.6000   
+C35        Cap                   TopLayer    0201(C)           2.9250       37.8000      0        Capacitor                2.9250    37.8000   2.6500    37.8000   
+C34        Cap                   BottomLayer 1206(C)           17.8000      5.4500       180      Capacitor                17.8000   5.4500    19.2000   5.4500    
+C33        Cap                   BottomLayer 1206(C)           17.8000      7.7000       180      Capacitor                17.8000   7.7000    19.2000   7.7000    
+C32        Cap                   BottomLayer 0402(C)           8.7500       35.9000      0        Capacitor                8.7500    35.9000   8.2500    35.9000   
+C31        Cap                   TopLayer    0402(C)           -15.3000     17.3500      270      Capacitor                -15.3000  17.3500   -15.3000  17.8500   
+C30        Cap                   TopLayer    0603(C)           -14.1500     17.8000      270      Capacitor                -14.1500  17.8000   -14.1500  18.6000   
+C29        Cap                   BottomLayer 0402(C)           8.8000       39.8000      0        Capacitor                8.8000    39.8000   8.3000    39.8000   
+C28        Cap                   TopLayer    0402(C)           7.1500       43.0000      270      Capacitor                7.1500    43.0000   7.1500    43.5000   
+C27        Cap                   TopLayer    0201(C)           6.4000       43.0000      270      Capacitor                6.4000    43.0000   6.4000    43.2750   
+C26        Cap                   BottomLayer 0201(C)           -4.2500      12.6250      90       Capacitor                -4.2500   12.6250   -4.2500   12.3500   
+C25        Cap                   BottomLayer 0201(C)           12.5500      26.9500      270      Capacitor                12.5500   26.9500   12.5500   27.2250   
+C24        Cap                   BottomLayer 0201(C)           -1.8000      26.9500      270      Capacitor                -1.8000   26.9500   -1.8000   27.2250   
+C23        Cap                   BottomLayer 0201(C)           0.5500       12.6250      90       Capacitor                0.5500    12.6250   0.5500    12.3500   
+C22        Cap                   BottomLayer 0201(C)           -8.2500      26.9500      270      Capacitor                -8.2500   26.9500   -8.2500   27.2250   
+C21        Cap                   BottomLayer 0201(C)           -7.3000      26.9500      270      Capacitor                -7.3000   26.9500   -7.3000   27.2250   
+C20        Cap                   BottomLayer 0201(C)           2.1500       26.9500      270      Capacitor                2.1500    26.9500   2.1500    27.2250   
+C19        Cap                   BottomLayer 0603(C)           14.4000      26.3500      270      Capacitor                14.4000   26.3500   14.4000   27.1500   
+C18        Cap                   BottomLayer 0402(C)           8.7000       35.1000      180      Capacitor                8.7000    35.1000   9.2000    35.1000   
+C17        Cap                   TopLayer    0402(C)           7.1500       34.2000      90       Capacitor                7.1500    34.2000   7.1500    33.7000   
+C16        Cap                   TopLayer    0201(C)           6.4000       34.2000      90       Capacitor                6.4000    34.2000   6.4000    33.9250   
+C15        Cap                   TopLayer    0402(C)           4.7500       31.1500      0        Capacitor                4.7500    31.1500   4.2500    31.1500   
+C14        Cap                   TopLayer    0402(C)           -8.5000      31.1500      0        Capacitor                -8.5000   31.1500   -9.0000   31.1500   
+C13        Cap                   TopLayer    0603(C)           -8.5000      32.3500      0        Capacitor                -8.5000   32.3500   -9.3000   32.3500   
+C12        Cap                   BottomLayer 0402(C)           -10.1000     31.8000      270      Capacitor                -10.1000  31.8000   -10.1000  32.3000   
+C11        Cap                   BottomLayer 0603(C)           -11.3000     32.1000      270      Capacitor                -11.3000  32.1000   -11.3000  32.9000   
+C10        Cap                   TopLayer    0201(C)           2.4000       43.0000      90       Capacitor                2.4000    43.0000   2.4000    42.7250   
+C9         Cap                   TopLayer    0201(C)           -2.4000      31.0000      270      Capacitor                -2.4000   31.0000   -2.4000   31.2750   
+C8         Cap                   TopLayer    0201(C)           -6.0000      41.8000      180      Capacitor                -6.0000   41.8000   -5.7250   41.8000   
+C7         Cap                   BottomLayer 0402(C)           -0.9320      28.0749      0        Capacitor                -0.9320   28.0749   -1.4320   28.0749   
+C6         Cap                   BottomLayer 0402(C)           -8.5000      41.0000      180      Capacitor                -8.5000   41.0000   -8.0000   41.0000   
+C5         Cap                   TopLayer    0402(C)           2.1000       44.0500      0        Capacitor                2.1000    44.0500   1.6000    44.0500   
+C4         Cap                   TopLayer    0402(C)           17.6000      38.8500      0        Capacitor                17.6000   38.8500   17.1000   38.8500   
+C3         Cap                   TopLayer    0402(C)           8.1500       31.6500      270      Capacitor                8.1500    31.6500   8.1500    32.1500   
+C2         Cap                   TopLayer    0402(C)           8.9500       31.6500      90       Capacitor                8.9500    31.6500   8.9500    31.1500   
+C1         Cap                   TopLayer    0805(C)           17.1000      5.8000       270      Capacitor                17.1000   5.8000    17.1000   6.8000    
+B1         MLT-7525              BottomLayer 7.5*7.5*2.5       10.5000      5.3000       270      ""                       10.5000   5.3000    7.5200    9.0950    

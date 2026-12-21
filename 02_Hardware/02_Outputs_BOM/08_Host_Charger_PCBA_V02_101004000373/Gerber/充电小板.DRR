@@ -1,0 +1,19 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: 充电小板.PcbDoc   2026/4/3  14:10:34
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : 充电小板-RoundHoles.TXT
+ASCII SlotHoles File : 充电小板-SlotHoles.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.3mm (12mil)                                             Round             99        PTH        224.12mm (8.82inch)
+T2      0.5mm (20mil)                                             Round             32        PTH        63.72mm (2.51inch)
+T3      0.6mm (24mil)                                             Slot              4         PTH        29.41mm (1.16inch)
+T4      1.85mm (73mil)                                            Round             2         PTH        20.00mm (0.79inch)
+T5      2.6mm (102mil)                                            Round             2         PTH        20.00mm (0.79inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              139
+
+Total Processing Time (hh:mm:ss) : 00:00:00

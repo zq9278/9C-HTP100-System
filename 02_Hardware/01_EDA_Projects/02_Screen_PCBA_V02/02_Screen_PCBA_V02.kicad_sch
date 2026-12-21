@@ -1,0 +1,32 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "c26204f1-7073-4742-a303-b4fd233204bd")
+	(paper "A4")
+	(title_block
+		(title "9C-HTP100 Screen PCBA (LVGL_STM32H7_V1_0)")
+		(date "2026-04-29")
+		(rev "V02")
+		(company "9C-HTP100 | Part No: 101004000188")
+		(comment 1 "Imported from Gerber/Drill manufacturing package")
+		(comment 2 "Source outputs: 02_Hardware/02_Outputs_BOM/02_Screen_PCBA_V02_101004000188")
+	)
+	(lib_symbols)
+	(text "Project: 9C-HTP100 Screen PCBA (LVGL_STM32H7_V1_0)\nERP Part No: 101004000188  |  Rev: V02  |  Layers: 6L\nPCB Layout imported from Gerber & Excellon Drill files in:\n  02_Hardware/02_Outputs_BOM/02_Screen_PCBA_V02_101004000188\nPDF Schematic/Drawing: 屏幕PCB_2.0_20260429.pdf\nNote: Original Altium schematic source (.SchDoc) was not included in the drawing package;\nthis KiCad 10 project is ready for PCB review, measurement, and future schematic capture."
+		(exclude_from_sim no)
+		(at 35.56 50.8 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "8db07884-fb56-4017-9a28-3399f60ff3ad")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
