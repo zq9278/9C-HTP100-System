@@ -14,7 +14,7 @@ All folder names use ASCII English without spaces to ensure full compatibility w
 | `04_Mechanical` | `01_3D_Models`<br>`02_2D_Drawings`<br>`03_Harness_Label` | **结构与外观 (3D/2D)**<br>STEP/IGS/整机与PCBA装配体、DWG/DXF/板框限高图、线束/接插件/面板丝印与标签 |
 | `05_Vendor_Modules` | `01_Datasheets`<br>`02_Modules_SDK`<br>`03_Certificates` | **供应商与模块资料**<br>器件规格书/参考手册/勘误表、外购模块(电源/屏/传感器/无线)与原厂SDK、关键件安规认证(UL/TUV/CQC/RoHS) |
 | `06_Compliance_Test` | `01_Submission_Docs`<br>`02_Safety_EMC`<br>`03_Env_Reliability`<br>`04_SW_Testing` | **送检与注册检验**<br>产品技术要求(PTR)/关键件清单(CCL/CDF)/说明书、安规(60601/9706)与EMC摸底整改及报告、环试/可靠性、软件评测与网络安全 |
-| `07_Production` | `01_Release_Package`<br>`02_Flashing_Calib`<br>`03_Test_Fixtures`<br>`04_Pilot_Issues` | **生产与工艺 (DMR)**<br>冻结生产受控包、量产烧录文件与校准SOP、产测工装/治具软硬件及指导书、试产总结与不良分析(FA) |
+| `07_Production` | `01_Release_Package`<br>`02_Flashing_Calib`<br>`03_Test_Fixtures`<br>`04_Pilot_Issues` | **生产与工艺 (DMR)**<br>冻结生产受控包、量产烧录文件与校准SOP、产测工装/治具（含综合工装 `03_Test_Fixtures/htp100-fixture-work`）、试产总结与不良分析(FA) |
 | `08_Company_Proprietary` | `01_Templates_Specs`<br>`02_Proprietary_Data`<br>`03_Internal_Tools` | **公司私有格式与内部体系**<br>公司QMS模板与内部规范、私有/加密格式及PLM/ERP导出数据、公司内部专用工具与公共库 |
 | `99_Archive` | *(flat)* | Superseded major versions and obsolete phase backups (e.g. `2026-06_EVT_Old/`) / 历史大版本归档 |
 
