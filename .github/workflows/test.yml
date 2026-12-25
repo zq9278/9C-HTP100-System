@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: 03_Software/9C-HTP100-System
+        working-directory: 01_Source/04_Software/01_Firmware/9C-HTP100-System
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

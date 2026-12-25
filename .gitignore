@@ -1,23 +1,47 @@
-# OS generated files
+# OS metadata
+.DS_Store
+._*
 Thumbs.db
 ehthumbs.db
 Desktop.ini
-.DS_Store
 
-# Microsoft Office / WPS temporary lock files
-~$*.doc*
-~$*.xls*
-~$*.ppt*
+# Office / WPS temporary & lock files
+~$*
+*.~*
 .~lock.*
+~WRL*.tmp
 
-# EDA / CAD temporary & backup files
-__Previews/
+# SolidWorks / AutoCAD / CAD temporary & lock files
+~$*.sld*
+~$*.SLD*
+*.dwl
+*.dwl2
+*.ac$
+*.bak
+
+# EDA temporary & auto-backup files (Altium / KiCad / Cadence)
 History/
 .history/
-*-backups/
+__Previews/
 *.SchDocPreview
 *.PcbDocPreview
-*.bak
+*.PrjPcbStructure
+*-backups/
 *.lck
 *.fp-info-cache
-~$*.SLD*
+fp-info-cache
+sym-lib-table~
+fp-lib-table~
+*-cache.lib
+
+# General editor temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# Note:
+# - 00_Templates/, 01_Source/, 02_Controlled_Signed/, 03_Stage_Deliverables/, and 99_Archive/
+#   are ALL tracked in Git by design.
+# - Keep compiler/build-directory ignores (e.g. build/, Debug/, Obj/) inside each sub-project's
+#   own .gitignore under 01_Source/04_Software/ so Release/ deliverable folders are never ignored.

@@ -1,28 +1,59 @@
 # 9C-HTP100 Project Directory Guide
 
-Medical device embedded project workspace structured around ISO 13485 (DHF/DMR), IEC 62304, and IEC 60601 / YY 9706 workflows.
-All folder names use ASCII English without spaces to ensure full compatibility with embedded toolchains (Keil/IAR/GCC/CMake), EDA (Altium/Cadence/KiCad), and CAD tools.
+本项目目录已严格按照 `_Project_Template` 标准结构整理，围绕医疗器械研发与质量体系（ISO 13485 DHF/DMR、IEC 62304、GB 9706 / IEC 60601）实施**五区分离**：模板、源文件、签字下发版、阶段发出包、过程归档各自独立，避免源稿与受控版混放、避免不同阶段发包格式冲突。
 
-## Directory Structure
+---
 
-| Folder | Subfolders | Purpose / 对应内容 |
+## 顶层五区总览
+
+| 目录 | 管控属性 | 格式要求 | 9C-HTP100 当前内容 |
+| :--- | :--- | :--- | :--- |
+| `00_Templates` | 空白母版 | 分类存放 | QMS 文档、CAD/EDA、标签母版及交付清单骨架（含 `_发包说明_模板.md`） |
+| `01_Source` | **唯一可编辑源 (SSOT)** | **固定结构 + ASCII 英文主目录** | 8 块板卡 KiCad 10 工程与工作件、双板固件与工装源码、3D/2D 结构与线束铭牌、整机/耗材 BOM 与 SOP 源稿、国内外说明书源稿、器件规格书 |
+| `02_Controlled_Signed` | **只读受控区** | 轻分类 + 台账管理 | 13 份已签字/盖章 ECN 与物料验证报告、国内注册版说明书 A5 PDF，以及 5 份历史签章作废件（`02_Superseded/`），详见 `_受控文件台账.csv` |
+| `03_Stage_Deliverables` | **对外/跨部门快照** | **外规内自由（发出即冻结）** | 各阶段发出的完整资料包（发出时附 `_发包说明.md`；CE 独立软件文件已统一归入同级工程 `../9C-HTP100-CE`） |
+| `99_Archive` | 非受控过程归档 | 按主题/日期归档 | 未签字的历史废旧 BOM 表（`Obsolete_BOM/`）与历史检规/说明书草稿（`Obsolete_QC_Manuals/`） |
+
+---
+
+## 文件流转主线
+
+```text
+00_Templates (空白模板)
+      │ 拷贝新建
+      ▼
+01_Source (源文件 · 固定格式 · 唯一编辑入口)
+      │
+      ├─── 审批/签字/盖章 ───▶ 02_Controlled_Signed/01_Current (现行有效受控版)
+      │                              │ (升版时旧签字版移入 02_Superseded)
+      │                              │
+      └─── 未签字打样/摸底 ───┐       │ 正式送检/试产/转产/注册
+                             ▼       ▼
+                    03_Stage_Deliverables (阶段发出包 · 内部不限格式 · 发出即冻结)
+```
+
+---
+
+## `01_Source` 源文件区结构（9C-HTP100 映射）
+
+> `01_Source` 内所有主干目录强制使用 **ASCII 英文 + 下划线（无空格）**，确保 Keil / IAR / GCC / CMake、KiCad 10、SolidWorks / AutoCAD 等工程工具链零路径兼容问题。
+
+| 子目录 | 下级目录 | 9C-HTP100 对应内容 |
 | :--- | :--- | :--- |
-| `00_Project_Mgmt` | *(flat)* | Schedule (WBS), meeting minutes, kickoff decks, project contacts / 项目计划、会议纪要、沟通记录 |
-| `01_Design_Dev` | `Design_Changes_ECN` | **DHF 设计开发文档**<br>PRD/SRS/HRS、架构与通信协议、ISO 14971/FMEA、验证确认(V&V)、评审与设计变更单 (`Design_Changes_ECN`) |
-| `02_Hardware` | `01_EDA_Projects`<br>`02_Outputs_BOM`<br>`03_Test_Debug` | **硬件工程**<br>8 块板卡完整 KiCad 10 工程（含原理图 `.kicad_sch`、本地符号/封装库 `local.kicad_sym`/`footprints.pretty` 与网络关联 PCB 走线 `.kicad_pcb`，`01_EDA_Projects`）、各板卡原始 Gerber/钻孔/坐标/BOM/PDF/实物图 (`02_Outputs_BOM`)、调测日志 (`03_Test_Debug`) |
-| `03_Software` | `01_Firmware`<br>`02_Host_Tools`<br>`03_Releases` | **软件与固件**<br>固件源码工程（`01_Firmware/9C-HTP100-System` 主机/屏幕/协议联合工程、`01_Firmware/htp100-fixture-work` 综合工装固件）、独立上位机与工具扩展目录 (`02_Host_Tools`)、正式发布包(hex/bin/elf + Release Notes) |
-| `04_Mechanical` | `01_3D_Models`<br>`02_2D_Drawings`<br>`03_Harness_Label` | **结构与外观 (3D/2D)**<br>STEP/IGS/整机与PCBA装配体、DWG/DXF/板框限高图、线束/接插件/面板丝印与标签 |
-| `05_Vendor_Modules` | `01_Datasheets`<br>`02_Modules_SDK`<br>`03_Certificates` | **供应商与模块资料**<br>器件规格书/参考手册/勘误表、外购模块(电源/屏/传感器/无线)与原厂SDK、关键件安规认证(UL/TUV/CQC/RoHS) |
-| `06_Compliance_Test` | `01_Submission_Docs`<br>`02_Safety_EMC`<br>`03_Env_Reliability`<br>`04_SW_Testing` | **送检与注册检验**<br>产品技术要求(PTR)/关键件清单(CCL/CDF)/说明书、安规(60601/9706)与EMC摸底整改及报告、环试/可靠性、软件评测与网络安全 |
-| `07_Production` | `01_Release_Package`<br>`02_Flashing_Calib`<br>`03_Test_Fixtures`<br>`04_Pilot_Issues` | **生产与工艺 (DMR)**<br>冻结生产受控包、量产烧录文件与校准SOP、产测工装/治具资料（工装固件源码位于 `03_Software/01_Firmware/htp100-fixture-work`）、试产总结与不良分析(FA) |
-| `08_Company_Proprietary` | `01_Templates_Specs`<br>`02_Proprietary_Data`<br>`03_Internal_Tools` | **公司私有格式与内部体系**<br>公司QMS模板与内部规范、私有/加密格式及PLM/ERP导出数据、公司内部专用工具与公共库 |
-| `99_Archive` | *(flat)* | Superseded major versions and obsolete phase backups (e.g. `2026-06_EVT_Old/`) / 历史大版本归档 |
+| `01_Project_Mgmt` | *(扁平)* | 项目计划(WBS)、立项报告、可行性分析、项目任命书、会议纪要等源稿 |
+| `02_Design_DHF` | `01_Requirements`<br>`02_Design_Specs`<br>`03_Risk_Mgmt`<br>`04_VV_Traceability`<br>`05_Reviews_ECN` | **DHF 设计开发文档源稿**<br>需求/设计/风险/V&V 源稿；`05_Reviews_ECN/ECN_20260928/` 存放 2026-09-28 设计变更相关 Word 源稿 |
+| `03_Hardware` | `01_EDA_Projects`<br>`02_Calc_Debug`<br>`03_Exports_Working` | **硬件源工程**<br>`01_EDA_Projects/` 存放 8 块板卡完整 KiCad 10 工程（含原理图、本地库与 PCB）；`02_Calc_Debug/` 存放电路计算与调试记录；`03_Exports_Working/` 存放 8 块板卡 Gerber/钻孔/坐标/BOM/PDF/实物图工作导出件 |
+| `04_Software` | `01_Firmware`<br>`02_Host_Tools`<br>`03_Test_Quality` | **软件与固件源码**<br>`01_Firmware/9C-HTP100-System`（主机 STM32G070 + 屏幕 STM32H750 + 协议与测试工具）、`01_Firmware/htp100-fixture-work`（综合产测工装固件）；`02_Host_Tools/` 与 `03_Test_Quality/` 供独立上位机与质量分析归档 |
+| `05_Mechanical` | `01_3D_Models`<br>`02_2D_Drawings`<br>`03_Harness_Label` | **结构与外观源图**<br>`01_3D_Models/`（注塑/机加/电子/包装 STEP）、`02_2D_Drawings/`（工程图 DWG/PDF）、`03_Harness_Label/`（线束/铭牌/包装与丝印 AI/PDF 源文件） |
+| `06_Production_DMR` | `01_BOM`<br>`02_Process_SOP`<br>`03_QC_Inspection`<br>`04_Fixtures_Calib` | **生产与工艺源稿 (DMR)**<br>`01_BOM/`（国内及 `CE-BOM/` 整机与耗材 BOM 源表）、`02_Process_SOP/`（11 份装调/生产/烧录/老化/包装 SOP）、`03_QC_Inspection/`（6 份来料/过程/成品检规及耗材标签规范）、`04_Fixtures_Calib/`（工装与校准源稿） |
+| `07_Regulatory_Test` | `01_Submission_Docs`<br>`02_Safety_EMC`<br>`03_Env_Reliability`<br>`04_SW_Testing` | **法规与检测源稿**<br>`01_Submission_Docs/`（`Manuals_CN/` 国内说明书 A5 源稿、`EN_Shipping_Docs_20260818/` 英文发货资料）；`04_SW_Testing/` 供国内软件测试源稿归档（CE 独立软件技术文件与补测表统一由 `../9C-HTP100-CE` 管理） |
+| `08_Vendor_Reference` | `01_Datasheets`<br>`02_Modules_SDK`<br>`03_Certificates`<br>`04_Standards_Regs` | **外部输入与参考资料**<br>`01_Datasheets/`（电机 `101004000191`、称重传感器 `101004000192`、眼盾芯片 `101004000399` 规格与图纸）、外购模块 SDK、安规证书及适用标准法规 |
 
-## Naming & Version Conventions (建议命名规范)
+---
 
-1. **File naming**: `<Project>_<Module>_<DocType>_V<Major>.<Minor>_<YYYYMMDD>.<ext>`
-   - Example: `9C-HTP100_MainBoard_SCH_V1.2_20261221.pdf`
-   - Example: `9C-HTP100_FW_V1.0.3_20261221.bin`
-2. **Board / Phase grouping**: Create sub-folders only by **board name or hardware revision** when multiple boards exist (e.g., `02_Hardware/01_EDA_Projects/MainBoard_V1.0/`, `PowerBoard_V1.0/`).
-3. **Avoid duplicate "final" copies**: Move obsolete drafts to `99_Archive` instead of naming files `_final_v2_new`.
-4. **Source code**: Keep Git repositories inside `03_Software/01_Firmware` or `02_Host_Tools`, and only place formally released build artifacts in `03_Software/03_Releases` and `07_Production/01_Release_Package`.
+## 命名与版本红线
+
+1. **源文件（`01_Source`）保持稳定文件名**：迭代靠 Git 提交记录和文档内部修订履历表管理，避免堆叠 `(1)`、`最终版` 等后缀。
+2. **签字下发版（`02_Controlled_Signed`）只读受控**：归档后严禁原地覆盖；升版时将旧签字版移入 `02_Controlled_Signed/02_Superseded/` 并同步更新 [02_Controlled_Signed/_受控文件台账.csv](02_Controlled_Signed/_受控文件台账.csv)。
+3. **阶段发出包（`03_Stage_Deliverables`）发出即冻结**：外层按 `YYYYMM_<阶段>_<接收方>_<说明>[_R轮次]` 命名，根目录须附 `_发包说明.md`；需修改时回 `01_Source` 改源稿后重新出新轮次包。
+4. **Git / LFS 说明**：五区默认全量纳入 Git，`.gitattributes` 已配置各区 PDF/CAD/Office 二进制文件的 Git LFS 追踪；自动化回归 CI 位于 `.github/workflows/test.yml`（指向 `01_Source/04_Software/01_Firmware/9C-HTP100-System`）。
